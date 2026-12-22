@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32901.215
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9DE4985C-C20D-4EE6-89CD-048773F26367}") = "dashboard_sc", "dashboard_sc\dashboard_sc.csproj", "{ebe4b026-e8dc-425e-bc39-a7354ecf4b65}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ebe4b026-e8dc-425e-bc39-a7354ecf4b65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ebe4b026-e8dc-425e-bc39-a7354ecf4b65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ebe4b026-e8dc-425e-bc39-a7354ecf4b65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ebe4b026-e8dc-425e-bc39-a7354ecf4b65}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {c3100fd1-9c60-45f3-8e35-323e4dbbf252}
+	EndGlobalSection
+EndGlobal
