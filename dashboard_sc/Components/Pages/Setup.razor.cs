@@ -37,7 +37,7 @@ namespace dashboard_sc.Components.Pages
         
         protected override async Task OnInitializedAsync()
         {
-            Layout.Title = "MQTT Universal Display Manager Setup";
+            Layout.Title = "Setup";
 
             var port = Program.ConfigurationRoot.GetValue<int>("Port");
 

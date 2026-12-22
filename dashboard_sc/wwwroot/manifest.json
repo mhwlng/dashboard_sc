@@ -1,6 +1,6 @@
 {
-  "name": "MQTT Universal Display Manager",
-  "short_name": "MQTT Universal Display Manager",
+  "name": "Star Citizen Telemetry Dashboard",
+  "short_name": "Star Citizen Telemetry Dashboard",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#373740",

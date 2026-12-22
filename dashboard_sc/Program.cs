@@ -103,12 +103,9 @@ class Program
 
         builder.Services.AddScoped<LayoutService>();
 
-
-        builder.Services.AddSingleton<MyEventService>();
+        builder.Services.AddSingleton<TelemetryService>();
 
         builder.Services.AddHostedService<TelemetryWorker>();
-
-        builder.Services.AddSingleton<TelemetryService>();
 
         builder.Services.AddSignalR();
 
