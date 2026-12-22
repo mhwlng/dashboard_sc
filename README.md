@@ -20,8 +20,7 @@ The default endpoint is http://127.0.0.1:2942
 
 Thanks to :
 
-```
-https://github.com/ROBdk97/star-citizen-local-telemetry  (GRPC functionality)
 
-https://github.com/NiteForge/StarCitizen-Telemetry  (passphrase lookup functionality)
-```
+https://github.com/ROBdk97/star-citizen-local-telemetry  (GRPC functionality, MIT license)
+
+https://github.com/NiteForge/StarCitizen-Telemetry  (passphrase lookup functionality. GNU license)
