@@ -64,7 +64,7 @@ namespace dashboard_sc.Models
             Stop();
 
             _host = string.IsNullOrWhiteSpace(host) ? "127.0.0.1" : host.Trim();
-            _port = (port > 0 && port <= 65535) ? port : 2942;
+            _port = port is > 0 and <= 65535 ? port : 2942;
             _passphrase = (passphrase ?? string.Empty).Trim();
 
             _cts = new CancellationTokenSource();
@@ -910,86 +910,5 @@ namespace dashboard_sc.Models
             Stop();
         }
 
-        private class SessionAccumulator(DateTime startUtc)
-        {
-            public string Id { get; } = Guid.NewGuid().ToString("N");
-            public DateTime StartTimeUtc { get; } = startUtc;
-            public DateTime LastSeenUtc { get; private set; } = startUtc;
-            public string PlayerName { get; private set; } = string.Empty;
-            public string ShardName { get; private set; } = string.Empty;
-
-            public bool HasUecData { get; private set; }
-            public long StartUec { get; private set; }
-            public long EndUec { get; private set; }
-
-            public float PeakSpeedMs { get; private set; }
-            public float PeakGForce { get; private set; }
-            public int Deaths { get; private set; }
-            public int DownedCount { get; private set; }
-            public string LastLocation { get; private set; } = string.Empty;
-
-            private readonly Dictionary<string, int> _shipSamples = [with(StringComparer.OrdinalIgnoreCase)];
-            private readonly List<string> _locations = [];
-            private readonly HashSet<string> _locationSet = [with(StringComparer.OrdinalIgnoreCase)];
-            private readonly List<string> _contracts = [];
-            private readonly HashSet<string> _contractSet = [with(StringComparer.OrdinalIgnoreCase)];
-
-            public bool IsMeaningful => (LastSeenUtc - StartTimeUtc).TotalSeconds >= 10 || _shipSamples.Count > 0 || HasUecData;
-
-            public void Observe(TelemetrySnapshot snap, EventsFrame? events)
-            {
-                LastSeenUtc = snap.TimestampUtc;
-
-                if (!string.IsNullOrWhiteSpace(snap.PlayerName)) PlayerName = snap.PlayerName;
-                if (!string.IsNullOrWhiteSpace(snap.ShardName)) ShardName = snap.ShardName;
-
-                if (snap.HasActor && snap.UecBalance > 0)
-                {
-                    if (!HasUecData)
-                    {
-                        HasUecData = true;
-                        StartUec = snap.UecBalance;
-                    }
-                    EndUec = snap.UecBalance;
-                }
-
-                if (snap.HasVehicle && !string.IsNullOrWhiteSpace(snap.VehicleName))
-                {
-                    if (!_shipSamples.ContainsKey(snap.VehicleName)) _shipSamples[snap.VehicleName] = 0;
-                    _shipSamples[snap.VehicleName]++;
-
-                    if (snap.SpeedMs > PeakSpeedMs) PeakSpeedMs = snap.SpeedMs;
-                    if (snap.CurrentG.HasValue && Math.Abs(snap.CurrentG.Value) > PeakGForce)
-                    {
-                        PeakGForce = Math.Abs(snap.CurrentG.Value);
-                    }
-                }
-
-                if (!string.IsNullOrWhiteSpace(snap.LocationPath))
-                {
-                    LastLocation = snap.LocationPath;
-                    if (_locationSet.Add(snap.LocationPath) && _locations.Count < 25)
-                    {
-                        _locations.Add(snap.LocationPath);
-                    }
-                }
-
-                if (!string.IsNullOrWhiteSpace(snap.TrackedContractTitle) && _contractSet.Add(snap.TrackedContractTitle) && _contracts.Count < 25)
-                {
-                    _contracts.Add(snap.TrackedContractTitle);
-                }
-
-                if (events != null)
-                {
-                    foreach (var ev in events.Events)
-                    {
-                        if (ev.Type == GameEvent.Types.GameEventType.ActorDead) Deaths++;
-                        else if (ev.Type == GameEvent.Types.GameEventType.ActorDowned) DownedCount++;
-                    }
-                }
-            }
-
-       
-        }
     }
 }

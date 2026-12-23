@@ -23,4 +23,4 @@ Thanks to :
 
 https://github.com/ROBdk97/star-citizen-local-telemetry  (GRPC functionality, MIT license)
 
-https://github.com/NiteForge/StarCitizen-Telemetry  (passphrase lookup functionality. GNU license)
+https://github.com/NiteForge/StarCitizen-Telemetry  (passphrase lookup functionality, GNU license)

@@ -1,7 +1,9 @@
+using dashboard_sc;
+using dashboard_sc.Components;
+using dashboard_sc.Models;
+using dashboard_sc.Services;
 using Microsoft.AspNetCore.ResponseCompression;
 using MudBlazor.Services;
-using dashboard_sc;
-using dashboard_sc.Services;
 using Serilog;
 using Serilog.Core;
 using Serilog.Events;
@@ -9,8 +11,6 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using dashboard_sc.Components;
-using dashboard_sc.Models;
 
 class Program
 {
@@ -107,7 +107,7 @@ class Program
 
         builder.Services.AddHostedService<TelemetryWorker>();
 
-        builder.Services.AddSignalR();
+        //builder.Services.AddSignalR();
 
         builder.Services.AddResponseCompression(opts =>
         {
@@ -163,7 +163,7 @@ class Program
 
         app.Lifetime.ApplicationStopped.Register(OnShutdown);
         app.Lifetime.ApplicationStopping.Register(OnShutdown);
-        
+
         await app.RunAsync();
     }
 

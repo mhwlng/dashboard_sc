@@ -1,12 +1,9 @@
 ﻿using dashboard_sc.Components.Layout;
 using dashboard_sc.Models;
 using dashboard_sc.Services;
-using Google.Protobuf;
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using Serilog;
-using System.Net.NetworkInformation;
-using System.Net.Sockets;
-using System.Text.Json;
 
 namespace dashboard_sc.Components.Pages
 {
@@ -21,9 +18,32 @@ namespace dashboard_sc.Components.Pages
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
 
-        public TelemetrySnapshot? Snap { get; set; } = null!;
+        private TelemetrySnapshot? Snap { get; set; } = null!;
 
         public List<string> WebServerUrls { get; set; } = [];
+
+        [Inject] private IJSRuntime? MyJsRuntime { get; set; }
+
+        private Task<IJSObjectReference>? _moduleReference;
+        private Task<IJSObjectReference>? ModuleReference
+        {
+            get
+            {
+                try
+                {
+                    if (MyJsRuntime != null)
+                        return _moduleReference ??= MyJsRuntime
+                            .InvokeAsync<IJSObjectReference>("import", "./Components/Pages/Home.razor.js")
+                            .AsTask();
+                }
+                catch
+                {
+                    // do nothing
+                }
+
+                return null;
+            }
+        }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
@@ -35,11 +55,31 @@ namespace dashboard_sc.Components.Pages
 
                 //StateHasChanged();
             }
+            
+            try
+            {
+                if (ModuleReference != null)
+                {
+                    var module = await ModuleReference;
+
+                    await module.InvokeVoidAsync("SetValues",
+
+                        Snap?.PlayerName,
+                        Snap?.TimestampUtc
+
+                    );
+                }
+            }
+            catch
+            {
+                // do nothing
+            }
+
         }
 
         private async Task<ActionResultInfo?> Action(string actionName, uint holdMs = 0)
         {
-            if (string.IsNullOrEmpty(actionName))
+            if (!string.IsNullOrEmpty(actionName))
             {
                 return await TelemetryService.TriggerActionAsync(actionName, holdMs);
             }
@@ -81,9 +121,11 @@ namespace dashboard_sc.Components.Pages
         }
 
 
+        private async Task ToggleLights()
+        {
+            await Action("v_lights");
 
-      
- 
 
+        }
     }
 }
