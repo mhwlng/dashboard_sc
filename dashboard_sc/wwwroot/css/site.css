@@ -2,3 +2,10 @@
 .hideme {
     display: none;
 }
+
+
+
+.instr-compass {
+    width: 100%;
+    overflow: hidden;
+}

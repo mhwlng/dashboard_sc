@@ -20,30 +20,6 @@ namespace dashboard_sc.Components.Pages
 
         private TelemetrySnapshot? Snap { get; set; } = null!;
 
-        public List<string> WebServerUrls { get; set; } = [];
-
-        [Inject] private IJSRuntime? MyJsRuntime { get; set; }
-
-        private Task<IJSObjectReference>? _moduleReference;
-        private Task<IJSObjectReference>? ModuleReference
-        {
-            get
-            {
-                try
-                {
-                    if (MyJsRuntime != null)
-                        return _moduleReference ??= MyJsRuntime
-                            .InvokeAsync<IJSObjectReference>("import", "./Components/Pages/Home.razor.js")
-                            .AsTask();
-                }
-                catch
-                {
-                    // do nothing
-                }
-
-                return null;
-            }
-        }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
@@ -55,25 +31,7 @@ namespace dashboard_sc.Components.Pages
 
                 //StateHasChanged();
             }
-            
-            try
-            {
-                if (ModuleReference != null)
-                {
-                    var module = await ModuleReference;
-
-                    await module.InvokeVoidAsync("SetValues",
-
-                        Snap?.PlayerName,
-                        Snap?.TimestampUtc
-
-                    );
-                }
-            }
-            catch
-            {
-                // do nothing
-            }
+         
 
         }
 
@@ -127,5 +85,8 @@ namespace dashboard_sc.Components.Pages
 
 
         }
+
+
+      
     }
 }

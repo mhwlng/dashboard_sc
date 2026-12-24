@@ -2,8 +2,8 @@
 
 <MudPaper Class="pa-4 ma-4 flex-grow-1 flex-shrink-1"  Elevation="10">
     
-    <p>@Snap?.PlayerName</p>
-    <p>@Snap?.TimestampUtc</p>
+    
+    <MudButton OnClick="ToggleLights">lights @Snap?.LightsEnabled</MudButton>
     
     
     <p>@Snap?.HasVehicle</p>
@@ -31,12 +31,14 @@
     <p>@Snap?.TransformationState</p>
     <p>@Snap?.LightsEnabled</p>
     <p>@Snap?.DoorsOpenState</p>
-    <p>@Snap?.DoorsLockState</p>
-    
-    <MudButton OnClick="ToggleLights">lights @Snap?.LightsEnabled</MudButton>
-    
-    <div id="testing"></div>
+    <p>@Snap?.DoorsLockState</p>    
 
+    <p>@Snap?.PlayerName</p>
+    <p>@Snap?.TimestampUtc</p>
+
+
+
+    <HeadingIndicator Id="headingindicator1" />
 
 </MudPaper>
 

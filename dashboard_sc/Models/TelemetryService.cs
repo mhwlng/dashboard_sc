@@ -17,6 +17,7 @@ namespace dashboard_sc.Models
     public class TelemetryService : IDisposable
     {
         private const int UiThrottleMs = 250;
+        private const int UiFastThrottleMs = 50;
 
         private readonly Lock _syncLock = new();
         private CancellationTokenSource? _cts;
@@ -58,6 +59,8 @@ namespace dashboard_sc.Models
 
         public event Action<TelemetryConnectionState, string>? ConnectionStateChanged;
         public event Action<TelemetrySnapshot>? SnapshotUpdated;
+
+        public event Action<TelemetrySnapshot>? FastSnapshotUpdated;
 
         public void ConfigureAndStart(string host, int port, string passphrase)
         {
@@ -266,6 +269,7 @@ namespace dashboard_sc.Models
                     {
                         var stream = call.ResponseStream;
                         var lastUiPublish = DateTime.MinValue;
+                        var lastUiFastPublish = DateTime.MinValue;
                         bool firstFrameReceived = false;
 
                         while (await stream.MoveNext(token).ConfigureAwait(false))
@@ -286,6 +290,13 @@ namespace dashboard_sc.Models
                                 lastUiPublish = now;
                                 try { SnapshotUpdated?.Invoke(snapshot); } catch { }
                             }
+
+                            if ((now - lastUiFastPublish).TotalMilliseconds >= UiFastThrottleMs)
+                            {
+                                lastUiFastPublish = now;
+                                try { FastSnapshotUpdated?.Invoke(snapshot); } catch { }
+                            }
+
                         }
                     }
 
