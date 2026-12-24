@@ -4,7 +4,6 @@ import { createHeadingIndicator } from "/scripts/heading-indicator.js";
 let headingIndicator = null;
 
 export function SetValues(
-    id,
     headingDeg
 ) {
     if (headingDeg != null && headingIndicator != null) {
@@ -17,11 +16,9 @@ export function Init(
     id
 ) {
 
-    headingIndicator = createHeadingIndicator(id, 450);
+    headingIndicator = createHeadingIndicator(450);
 
     if (id != null && headingIndicator != null) {
-
         document.getElementById(id).appendChild(headingIndicator.element);
-
     }
 }

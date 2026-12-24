@@ -9,3 +9,11 @@
     width: 100%;
     overflow: hidden;
 }
+
+
+/* Equal-sized instrument block — fills its grid cell */
+.instr-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}

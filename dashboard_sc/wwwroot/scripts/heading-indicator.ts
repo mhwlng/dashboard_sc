@@ -5,7 +5,7 @@
 import { colors, alpha, fontMono } from "./theme.js";
 import { fitCanvasDPR } from "./hidpi.js";
 
-export function createHeadingIndicator(id: string, width?: number) : {
+export function createHeadingIndicator(width?: number) : {
     element: HTMLElement;
     update(heading: number, text: string): void;
 } {

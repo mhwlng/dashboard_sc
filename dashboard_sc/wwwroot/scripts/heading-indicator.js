@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: LicenseRef-StarCitizen-Developer-Terms
 import { colors, alpha, fontMono } from "./theme.js";
 import { fitCanvasDPR } from "./hidpi.js";
-export function createHeadingIndicator(id, width) {
+export function createHeadingIndicator(width) {
     const w = width !== null && width !== void 0 ? width : 160;
     const h = 56; // taller to fit readout inside canvas
     const container = document.createElement("div");
