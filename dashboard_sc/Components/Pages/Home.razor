@@ -1,4 +1,5 @@
 ﻿@page "/"
+@using System.Globalization
 
 <MudPaper Class="pa-4 ma-4 flex-grow-1 flex-shrink-1"  Elevation="10">
     
@@ -41,6 +42,14 @@
     <HeadingIndicator Id="headingindicator1" />
     <br/>
     <AltitudeTape Id="altitudetape1" />
+    <br/>
+    <div style="display:flex">
+        <Dial Id="dial1" Current="@(Snap?.HealthPct ?? 0)" Max="100" BodyTemp="false" Label="HEALTH" Text="@(Snap?.HealthPct.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")" />
+        <Dial Id="dial2" Current="@(Snap?.OxygenPct ?? 0)" Max="100" BodyTemp="false" Label="OXYGEN" Text="@((Snap?.OxygenPct.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + "%")" />
+        <Dial Id="dial3" Current="@(Snap?.HungerPct ?? 0)" Max="100" BodyTemp="false" Label="HUNGER" Text="@(Snap?.HungerPct.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")" />
+        <Dial Id="dial4" Current="@(Snap?.ThirstPct?? 0)" Max="100" BodyTemp="false" Label="THIRST" Text="@(Snap?.ThirstPct.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")" />
+        <Dial Id="dial5" Current="@(Snap?.BodyTempC ?? 0)" Max="60" BodyTemp="true" Label="BODY TEMP" Text="@((Snap?.BodyTempC.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + "°")" />
+</div>
 
-</MudPaper>
+    </MudPaper>
 

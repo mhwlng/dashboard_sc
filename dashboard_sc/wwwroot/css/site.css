@@ -17,3 +17,10 @@
     flex-direction: column;
     min-width: 0;
 }
+
+
+/* Canvas bloom — glow on panel canvases */
+.instr-block canvas,
+.panel-content canvas {
+filter: brightness(1.05) contrast(1.03);
+}

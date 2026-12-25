@@ -1,24 +1,17 @@
 ﻿
-import { createHeadingIndicator } from "/scripts/heading-indicator.js";
-
-let headingIndicator = null;
-
+import { createHeadingIndicator, updateHeadingIndicator } from "/scripts/heading-indicator.js";
 export function SetValues(
+    id,
     headingDeg
 ) {
-    if (headingDeg != null && headingIndicator != null) {
+    if (headingDeg != null) {
 
-        headingIndicator.update(headingDeg, `${headingDeg.toFixed(1)}°`);
+        updateHeadingIndicator(id, headingDeg, `${headingDeg.toFixed(1)}°`);
     }
 }
 
 export function Init(
     id
 ) {
-
-    headingIndicator = createHeadingIndicator(450);
-
-    if (id != null && headingIndicator != null) {
-        document.getElementById(id).appendChild(headingIndicator.element);
-    }
+    createHeadingIndicator(id);
 }

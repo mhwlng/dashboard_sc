@@ -1,16 +1,17 @@
 ﻿
-import { createAltitudeTape } from "/scripts/altitude-tape.js";
-
-let altitudeTape = null;
+import { createAltitudeTape, updateAltitudeTape } from "/scripts/altitude-tape.js";
 
 export function SetValues(
+    id,
     alt,
     radarAlt,
     vsi
 ) {
-    if (alt != null && vsi != null && altitudeTape != null) {
+    if (alt != null && vsi != null) {
 
-        altitudeTape.update(alt, vsi, {
+        updateAltitudeTape(
+            id,
+            alt, vsi, {
             alt: alt.toFixed(0),
             radarAlt: radarAlt.toFixed(1),
             vsi: (vsi + 0.001).toFixed(1)
@@ -22,11 +23,5 @@ export function Init(
     id
 ) {
 
-    altitudeTape = createAltitudeTape();
-
-    if (id != null && altitudeTape != null) {
-
-        document.getElementById(id).appendChild(altitudeTape.element);
-
-    }
+    createAltitudeTape(id);
 }
