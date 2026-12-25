@@ -49,7 +49,9 @@
         <Dial Id="dial3" Current="@(Snap?.HungerPct ?? 0)" Max="100" BodyTemp="false" Label="HUNGER" Text="@(Snap?.HungerPct.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")" />
         <Dial Id="dial4" Current="@(Snap?.ThirstPct?? 0)" Max="100" BodyTemp="false" Label="THIRST" Text="@(Snap?.ThirstPct.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")" />
         <Dial Id="dial5" Current="@(Snap?.BodyTempC ?? 0)" Max="60" BodyTemp="true" Label="BODY TEMP" Text="@((Snap?.BodyTempC.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + "°")" />
-</div>
+    </div>
+    <br />
+    <GForceDial Id="gforcedial1" Current="@(Snap?.CurrentG ?? 0)" Peak="@(Snap?.PeakG ?? 0)" CurrentStr="@((Snap?.CurrentG ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")" PeakStr="@(((Snap?.PeakG ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")+" G")" />
 
     </MudPaper>
 
