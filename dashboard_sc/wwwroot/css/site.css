@@ -1,6 +1,6 @@
 
 
-@theme {
+:root {
     /* ── Colors ── */
     --color-glass: #050810;
     --color-surface-1: #080c14;
@@ -150,8 +150,10 @@ filter: brightness(1.05) contrast(1.03);
 .seg-gauge {
     display: flex;
     align-items: flex-start;
-    gap: var(--sp-2);
+    row-gap: 8px;
+    column-gap: 8px;
     padding: 3px 0;
+    background: #080c14
 }
 
 .seg-gauge-label {

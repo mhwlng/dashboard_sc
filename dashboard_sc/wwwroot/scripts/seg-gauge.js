@@ -2,7 +2,6 @@
 //
 // SPDX-License-Identifier: LicenseRef-StarCitizen-Developer-Terms
 import { colors } from "./theme.js";
-
 const NUM_SEGMENTS = 20;
 function fillColor(scale, v) {
     switch (scale) {
@@ -15,8 +14,9 @@ function fillColor(scale, v) {
     }
 }
 /** Segmented notched gauge — military/tactical style discrete block bar. */
-export function createSegGauge(label, scale = "level") {
+export function createSegGauge(id, label) {
     const row = document.createElement("div");
+    row.id = id + "div";
     row.className = "seg-gauge";
     const lbl = document.createElement("span");
     lbl.className = "seg-gauge-label";
@@ -26,12 +26,11 @@ export function createSegGauge(label, scale = "level") {
     const track = document.createElement("div");
     track.className = "seg-gauge-track";
     // Build individual segments
-    const segments = [];
     for (let i = 0; i < NUM_SEGMENTS; i++) {
         const seg = document.createElement("span");
         seg.className = "seg-gauge-seg";
+        seg.id = id + "seg" + i;
         track.appendChild(seg);
-        segments.push(seg);
     }
     // Tick marks row beneath the bar
     const ticks = document.createElement("div");
@@ -45,26 +44,38 @@ export function createSegGauge(label, scale = "level") {
     trackWrap.appendChild(ticks);
     const val = document.createElement("span");
     val.className = "seg-gauge-value";
+    val.id = id + "text";
     val.textContent = "\u2014";
     row.appendChild(lbl);
     row.appendChild(trackWrap);
     row.appendChild(val);
-    function update(value, text) {
-        const clamped = Math.min(Math.max(value, 0), 1);
-        const filled = Math.round(clamped * NUM_SEGMENTS);
-        const color = fillColor(scale, clamped);
-        for (let i = 0; i < NUM_SEGMENTS; i++) {
+    var element = document.getElementById(id);
+    if (element != null) {
+        element.appendChild(row);
+    }
+}
+export function updateSegGauge(id, value, text, scale = "level") {
+    var row = document.getElementById(id + "div");
+    var val = document.getElementById(id + "text");
+    if (row == null || val == null) {
+        return;
+    }
+    val.textContent = text;
+    const clamped = Math.min(Math.max(value, 0), 1);
+    const filled = Math.round(clamped * NUM_SEGMENTS);
+    const color = fillColor(scale, clamped);
+    for (let i = 0; i < NUM_SEGMENTS; i++) {
+        var segment = document.getElementById(id + "seg" + i);
+        if (segment != null) {
             if (i < filled) {
-                segments[i].style.background = color;
-                segments[i].style.boxShadow = `0 0 3px ${color}40`;
+                segment.style.background = color;
+                segment.style.boxShadow = `0 0 3px ${color}40`;
             }
             else {
-                segments[i].style.background = "";
-                segments[i].style.boxShadow = "";
+                segment.style.background = "";
+                segment.style.boxShadow = "";
             }
         }
-        val.textContent = text;
     }
-    return { element: row, update };
 }
 //# sourceMappingURL=seg-gauge.js.map
