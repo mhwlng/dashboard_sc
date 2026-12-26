@@ -1,4 +1,118 @@
 
+
+@theme {
+    /* ── Colors ── */
+    --color-glass: #050810;
+    --color-surface-1: #080c14;
+    --color-surface-2: #0a0f18;
+    --color-surface-3: #0e141e;
+    --color-surface-inset: #040710;
+    --color-text-primary: #d4dae0;
+    --color-text-secondary: #99a3ad;
+    --color-text-tertiary: #738090;
+    --color-text-muted: #4d5868;
+    --color-border-default: rgba(140, 155, 170, 0.13);
+    --color-border-subtle: rgba(140, 155, 170, 0.08);
+    --color-border-strong: rgba(140, 155, 170, 0.20);
+    --color-accent: #f0b430;
+    --color-accent-muted: rgba(240, 180, 48, 0.18);
+    --color-accent-subtle: rgba(240, 180, 48, 0.10);
+    --color-nominal: #00eebc;
+    --color-caution: #f0b430;
+    --color-warning: #ef4442;
+    --color-info: #6cb6ff;
+    --color-nominal-muted: rgba(0, 238, 188, 0.12);
+    --color-caution-muted: rgba(240, 180, 48, 0.12);
+    --color-warning-muted: rgba(239, 68, 66, 0.12);
+    --color-control-bg: #080c14;
+    --color-control-border: rgba(120, 130, 140, 0.14);
+    --color-control-focus: rgba(224, 165, 38, 0.40);
+    /* ── Font sizes ── */
+    --font-size-2xs: 9px;
+    --font-size-xs: 11px;
+    --font-size-sm: 12px;
+    --font-size-md: 13px;
+    --font-size-lg: 14px;
+    --font-size-xl: 18px;
+    /* ── Font families ── */
+    --font-mono: 'Saira Condensed', 'Cascadia Mono', 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+    /* ── Radius ── */
+    --radius-default: 1px;
+}
+
+
+:root {
+    /* ── Surfaces ── */
+    --glass: var(--color-glass);
+    --surface-1: var(--color-surface-1);
+    --surface-2: var(--color-surface-2);
+    --surface-3: var(--color-surface-3);
+    --surface-inset: var(--color-surface-inset);
+    /* ── Foreground ── */
+    --text-primary: var(--color-text-primary);
+    --text-secondary: var(--color-text-secondary);
+    --text-tertiary: var(--color-text-tertiary);
+    --text-muted: var(--color-text-muted);
+    /* ── Borders ── */
+    --border-default: var(--color-border-default);
+    --border-subtle: var(--color-border-subtle);
+    --border-strong: var(--color-border-strong);
+    /* ── Accent — tactical amber ── */
+    --accent: var(--color-accent);
+    --accent-muted: var(--color-accent-muted);
+    --accent-subtle: var(--color-accent-subtle);
+    /* ── Semantic ── */
+    --nominal: var(--color-nominal);
+    --caution: var(--color-caution);
+    --warning: var(--color-warning);
+    --info: var(--color-info);
+    /* ── Semantic muted (for backgrounds) ── */
+    --nominal-muted: var(--color-nominal-muted);
+    --caution-muted: var(--color-caution-muted);
+    --warning-muted: var(--color-warning-muted);
+    /* ── Controls ── */
+    --control-bg: var(--color-control-bg);
+    --control-border: var(--color-control-border);
+    --control-focus: var(--color-control-focus);
+    /* ── Spacing ── */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-8: 32px;
+    /* ── Typography — all monospace ── */
+    --font-ui: var(--font-mono);
+    --font-data: var(--font-mono);
+    --font-size-base: 13px;
+    /* Height of the docked bottom events bar (reserved from the app shell). */
+    --events-bar-h: 34px;
+    /* ── Radius ── */
+    --radius: var(--radius-default);
+    /* ── Transitions ── */
+    --transition-fast: 100ms ease;
+    --transition-base: 150ms ease;
+}
+
+/* ══════════════════════════════════════════════════
+   Reset & Base
+   ══════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  
+    -webkit-font-smoothing: antialiased;
+}
+
+
+
+
 .hideme {
     display: none;
 }
@@ -24,3 +138,78 @@
 .panel-content canvas {
 filter: brightness(1.05) contrast(1.03);
 }
+
+
+
+/* Segmented gauge filled segments bloom */
+.seg-gauge-seg {
+    filter: brightness(1.1);
+}
+
+/* ── Segmented gauge (tactical notched bar) ── */
+.seg-gauge {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    padding: 3px 0;
+}
+
+.seg-gauge-label {
+    font-family: var(--font-data);
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    min-width: 72px;
+    flex-shrink: 0;
+    padding-top: 1px;
+}
+
+.seg-gauge-track-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.seg-gauge-track {
+    display: flex;
+    gap: 2px;
+    height: 8px;
+}
+
+.seg-gauge-seg {
+    flex: 1;
+    background: var(--surface-inset);
+    border-radius: 1px;
+    transition: background 80ms, box-shadow 80ms;
+}
+
+.seg-gauge-ticks {
+    display: flex;
+    justify-content: space-between;
+    height: 4px;
+    margin-top: 1px;
+}
+
+.seg-gauge-tick {
+    width: 1px;
+    height: 2px;
+    background: var(--text-muted);
+    opacity: 0.4;
+}
+
+.seg-gauge-tick--major {
+    height: 4px;
+    opacity: 0.7;
+}
+
+.seg-gauge-value {
+    font-family: var(--font-data);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    min-width: 36px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    padding-top: 1px;
+    flex-shrink: 0;
+}
+

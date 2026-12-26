@@ -1,16 +1,15 @@
-﻿using dashboard_sc.Components.Layout;
+﻿using System.Globalization;
+using dashboard_sc.Components.Layout;
 using dashboard_sc.Models;
 using dashboard_sc.Services;
 using Google.Protobuf.WellKnownTypes;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
-using MudBlazor.Extensions;
-using System.Globalization;
 
 
-namespace dashboard_sc.Components
+namespace dashboard_sc.Components.Widgets
 {
-    public partial class GForceDial
+    public partial class HeadingIndicator
     {
         [Inject] private TelemetryService TelemetryService { get; set; } = null!;
 
@@ -35,7 +34,7 @@ namespace dashboard_sc.Components
                 {
                     if (MyJsRuntime != null)
                         return _moduleReference ??= MyJsRuntime
-                            .InvokeAsync<IJSObjectReference>("import", "./Components/GForceDial.razor.js")
+                            .InvokeAsync<IJSObjectReference>("import", "./Components/Widgets/HeadingIndicator.razor.js")
                             .AsTask();
                 }
                 catch
@@ -65,12 +64,12 @@ namespace dashboard_sc.Components
                 {
                     var module = await ModuleReference;
 
-                    await module.InvokeVoidAsync("SetValues", 
-                       Id,
-                       Snap?.CurrentG ?? 0,
-                       Snap?.PeakG ?? 0,
-                       (Snap?.CurrentG ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0",
-                       ((Snap?.PeakG ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + " G"
+                    await module.InvokeVoidAsync("SetValues",
+                        Id,
+                        Snap?.HeadingDeg ?? 0,
+                        ((Snap?.HeadingDeg ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + "°"
+
+
                     );
                 }
             }

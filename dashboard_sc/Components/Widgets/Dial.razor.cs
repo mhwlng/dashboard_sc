@@ -8,7 +8,7 @@ using MudBlazor.Extensions;
 using System.Globalization;
 
 
-namespace dashboard_sc.Components
+namespace dashboard_sc.Components.Widgets
 {
     public partial class Dial
     {
@@ -44,7 +44,7 @@ namespace dashboard_sc.Components
                 {
                     if (MyJsRuntime != null)
                         return _moduleReference ??= MyJsRuntime
-                            .InvokeAsync<IJSObjectReference>("import", "./Components/Dial.razor.js")
+                            .InvokeAsync<IJSObjectReference>("import", "./Components/Widgets/Dial.razor.js")
                             .AsTask();
                 }
                 catch

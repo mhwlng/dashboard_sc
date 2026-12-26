@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 
-namespace dashboard_sc.Components
+namespace dashboard_sc.Components.Widgets
 {
     public partial class AltitudeTape
     {
@@ -34,7 +34,7 @@ namespace dashboard_sc.Components
                 {
                     if (MyJsRuntime != null)
                         return _moduleReference ??= MyJsRuntime
-                            .InvokeAsync<IJSObjectReference>("import", "./Components/AltitudeTape.razor.js")
+                            .InvokeAsync<IJSObjectReference>("import", "./Components/Widgets/AltitudeTape.razor.js")
                             .AsTask();
                 }
                 catch
