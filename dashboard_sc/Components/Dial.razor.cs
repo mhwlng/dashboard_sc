@@ -5,6 +5,7 @@ using Google.Protobuf.WellKnownTypes;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using MudBlazor.Extensions;
+using System.Globalization;
 
 
 namespace dashboard_sc.Components
@@ -22,13 +23,17 @@ namespace dashboard_sc.Components
 
         [Parameter] public required string Id { get; set; }
 
+        private TelemetrySnapshot? Snap { get; set; } = null!;
+
         [Parameter] public required float Max { get; set; }
-        [Parameter] public required float Current { get; set; }
-        [Parameter] public required bool BodyTemp { get; set; }
+        [Parameter] public bool? BodyTemp { get; set; } = false;
         [Parameter] public required string Label { get; set; }
-        [Parameter] public required string Text { get; set; }
+        [Parameter] public required string Unit { get; set; }
 
+        [Parameter] public required string Key { get; set; }
 
+        private float? Current { get; set; } = null;
+        private string? Text { get; set; } = "0";
 
         private Task<IJSObjectReference>? _moduleReference;
         private Task<IJSObjectReference>? ModuleReference
@@ -108,6 +113,31 @@ namespace dashboard_sc.Components
 
         protected override void OnInitialized()
         {
+            TelemetryService.SnapshotUpdated += OnTelemetrySnapshotUpdated;
+        }
+
+        private void OnTelemetrySnapshotUpdated(TelemetrySnapshot? snap)
+        {
+            Snap = snap;
+            
+            Current = Key switch
+            {
+                "Health" => Snap?.HealthPct ?? 0,
+                "Oxygen" => Snap?.OxygenPct ?? 0,
+                "Hunger" => Snap?.HungerPct ?? 0,
+                "Thirst" => Snap?.ThirstPct ?? 0,
+                "BodyTemp" => Snap?.BodyTempC ?? 0,
+                _ => (float)0.0
+            };
+            
+            Text = ((Current ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + Unit;
+
+            this.InvokeAsync(this.StateHasChanged);
+        }
+
+        public void Dispose()
+        {
+            TelemetryService.SnapshotUpdated -= OnTelemetrySnapshotUpdated;
         }
         
         public async ValueTask DisposeAsync()
