@@ -1,4 +1,5 @@
-﻿using dashboard_sc.Components.Layout;
+﻿using System.Globalization;
+using dashboard_sc.Components.Layout;
 using dashboard_sc.Models;
 using dashboard_sc.Services;
 using Google.Protobuf.WellKnownTypes;
@@ -65,7 +66,9 @@ namespace dashboard_sc.Components
 
                     await module.InvokeVoidAsync("SetValues",
                         Id,
-                        Snap?.HeadingDeg ?? 0
+                        Snap?.HeadingDeg ?? 0,
+                        ((Snap?.HeadingDeg ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + "°"
+
 
                     );
                 }

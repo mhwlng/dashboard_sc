@@ -5,16 +5,21 @@ export function SetValues(
     id,
     alt,
     radarAlt,
-    vsi
+    vsi,
+    altText,
+    radarAltText,
+    vsiText
 ) {
     if (alt != null && vsi != null) {
 
         updateAltitudeTape(
             id,
-            alt, vsi, {
-            alt: alt.toFixed(0),
-            radarAlt: radarAlt.toFixed(1),
-            vsi: (vsi + 0.001).toFixed(1)
+            alt,
+            vsi,
+         {
+            alt: altText,
+            radarAlt: radarAltText,
+            vsi: vsiText
          });
     }
 }

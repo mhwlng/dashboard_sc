@@ -2,11 +2,16 @@
 import { createHeadingIndicator, updateHeadingIndicator } from "/scripts/heading-indicator.js";
 export function SetValues(
     id,
-    headingDeg
+    headingDeg,
+    text
 ) {
     if (headingDeg != null) {
 
-        updateHeadingIndicator(id, headingDeg, `${headingDeg.toFixed(1)}°`);
+        updateHeadingIndicator(
+            id,
+            headingDeg,
+            text
+        );
     }
 }
 

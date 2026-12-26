@@ -4,7 +4,7 @@
 import { colors, alpha, fontMono } from "./theme.js";
 import { fitCanvasDPR } from "./hidpi.js";
 export function createHeadingIndicator(id) {
-    const w = 450;
+    const w = 348;
     const h = 56; // taller to fit readout inside canvas
     const container = document.createElement("div");
     container.className = "instr-compass";
