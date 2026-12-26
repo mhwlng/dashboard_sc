@@ -65,7 +65,7 @@ namespace dashboard_sc.Components
 
                     await module.InvokeVoidAsync("SetValues",
                         Id,
-                        Snap?.HeadingDeg
+                        Snap?.HeadingDeg ?? 0
 
                     );
                 }

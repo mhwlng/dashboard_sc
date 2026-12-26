@@ -5,6 +5,7 @@ using Google.Protobuf.WellKnownTypes;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using MudBlazor.Extensions;
+using System.Globalization;
 
 
 namespace dashboard_sc.Components
@@ -24,11 +25,6 @@ namespace dashboard_sc.Components
         [Inject] private IJSRuntime? MyJsRuntime { get; set; }
 
         [Parameter] public required string Id { get; set; }
-        [Parameter] public required double Current { get; set; }
-        [Parameter] public required double Peak { get; set; }
-        [Parameter] public required string CurrentStr { get; set; }
-        [Parameter] public required string PeakStr { get; set; }
-
 
         private Task<IJSObjectReference>? _moduleReference;
         private Task<IJSObjectReference>? ModuleReference
@@ -71,10 +67,10 @@ namespace dashboard_sc.Components
 
                     await module.InvokeVoidAsync("SetValues", 
                        Id,
-                       Current,
-                       Peak,
-                       CurrentStr,
-                       PeakStr
+                       Snap?.CurrentG ?? 0,
+                       Snap?.PeakG ?? 0,
+                       (Snap?.CurrentG ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0",
+                       ((Snap?.PeakG ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + " G"
                     );
                 }
             }

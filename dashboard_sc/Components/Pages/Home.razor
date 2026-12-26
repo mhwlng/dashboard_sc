@@ -51,7 +51,7 @@
         <Dial Id="dial5" Current="@(Snap?.BodyTempC ?? 0)" Max="60" BodyTemp="true" Label="BODY TEMP" Text="@((Snap?.BodyTempC.ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + "°")" />
     </div>
     <br />
-    <GForceDial Id="gforcedial1" Current="@(Snap?.CurrentG ?? 0)" Peak="@(Snap?.PeakG ?? 0)" CurrentStr="@((Snap?.CurrentG ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")" PeakStr="@(((Snap?.PeakG ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0")+" G")" />
+    <GForceDial Id="gforcedial1" />
 
     </MudPaper>
 

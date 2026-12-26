@@ -16,7 +16,7 @@ namespace dashboard_sc.Models
 {
     public class TelemetryService : IDisposable
     {
-        private const int UiThrottleMs = 250;
+        private const int UiThrottleMs = 500; //250;
         private const int UiFastThrottleMs = 50;
 
         private readonly Lock _syncLock = new();

@@ -18,15 +18,12 @@ namespace dashboard_sc.Components
         [CascadingParameter] public MainLayout Layout { get; set; } = null!;
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
-
-        private TelemetrySnapshot? Snap { get; set; } = null!;
-
         [Inject] private IJSRuntime? MyJsRuntime { get; set; }
 
         [Parameter] public required string Id { get; set; }
 
-        [Parameter] public required double Max { get; set; }
-        [Parameter] public required double Current { get; set; }
+        [Parameter] public required float Max { get; set; }
+        [Parameter] public required float Current { get; set; }
         [Parameter] public required bool BodyTemp { get; set; }
         [Parameter] public required string Label { get; set; }
         [Parameter] public required string Text { get; set; }
@@ -111,21 +108,8 @@ namespace dashboard_sc.Components
 
         protected override void OnInitialized()
         {
-            TelemetryService.SnapshotUpdated += OnTelemetrySnapshotUpdated;
         }
-
-        private void OnTelemetrySnapshotUpdated(TelemetrySnapshot? snap)
-        {
-            Snap = snap;
-
-            this.InvokeAsync(this.StateHasChanged);
-        }
-
-        public void Dispose()
-        {
-            TelemetryService.SnapshotUpdated -= OnTelemetrySnapshotUpdated;
-        }
-
+        
         public async ValueTask DisposeAsync()
         {
             if (_moduleReference != null)

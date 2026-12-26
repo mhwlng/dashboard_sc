@@ -65,9 +65,9 @@ namespace dashboard_sc.Components
 
                     await module.InvokeVoidAsync("SetValues",
                         Id,
-                        Snap?.AltitudeM,
-                        Snap?.RadarAltitudeM,
-                        Snap?.VerticalSpeedMs
+                        Snap?.AltitudeM ?? 0,
+                        Snap?.RadarAltitudeM ?? 0,
+                        Snap?.VerticalSpeedMs ?? 0
 
                     );
                 }
