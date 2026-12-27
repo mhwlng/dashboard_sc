@@ -123,6 +123,8 @@ namespace dashboard_sc.Components.Widgets
             {
                 "Hull" => Snap?.HullHealthPct ?? 0,
                 "Shield" => Snap?.ShieldLevelPct ?? 0,
+                "Output" => Snap?.BoostOutputPct ?? 0,
+                "Reserves" => Snap?.BoostReservesPct ?? 0,
                 _ => (float)0.0
             };
 

@@ -39,7 +39,8 @@ function ecgGetOrdered() {
 // ECG trace painter
 // ---------------------------------------------------------------------------
 function drawEcg(c, x, y, w, h, data, bpmText) {
-    c.fillStyle = alpha(colors.nominal, 0.02);
+    //c.fillStyle = alpha(colors.nominal, 0.02);
+    c.fillStyle = colors.glass;
     c.fillRect(x, y, w, h);
     c.strokeStyle = alpha(colors.nominal, 0.10);
     c.lineWidth = 1;

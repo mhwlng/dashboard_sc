@@ -10,7 +10,7 @@ export function SetValues(
     text
 ) {
     
-    if (current != null && max != null) {
+    if (current != null) {
         updateDial(
             {
                 id: id,

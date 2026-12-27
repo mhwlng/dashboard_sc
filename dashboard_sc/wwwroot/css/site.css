@@ -133,17 +133,9 @@ body {
 }
 
 
-/* Canvas bloom — glow on panel canvases */
-.instr-block canvas,
-.panel-content canvas {
-filter: brightness(1.05) contrast(1.03);
-}
-
-
-
 /* Segmented gauge filled segments bloom */
 .seg-gauge-seg {
-    filter: brightness(1.1);
+    /* filter: brightness(1.1); */
 }
 
 /* ── Segmented gauge (tactical notched bar) ── */
@@ -153,7 +145,7 @@ filter: brightness(1.05) contrast(1.03);
     row-gap: 8px;
     column-gap: 8px;
     padding: 3px 0;
-    background: #080c14
+    background: #050810;
 }
 
 .seg-gauge-label {
@@ -180,7 +172,8 @@ filter: brightness(1.05) contrast(1.03);
 
 .seg-gauge-seg {
     flex: 1;
-    background: var(--surface-inset);
+    /*background: var(--surface-inset);*/
+    background-color: #181513;
     border-radius: 1px;
     transition: background 80ms, box-shadow 80ms;
 }

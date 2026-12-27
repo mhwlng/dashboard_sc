@@ -55,7 +55,8 @@ function drawEcg(
     data: Float32Array,
     bpmText: string,
 ): void {
-    c.fillStyle = alpha(colors.nominal, 0.02);
+    //c.fillStyle = alpha(colors.nominal, 0.02);
+    c.fillStyle = colors.glass;
     c.fillRect(x, y, w, h);
 
     c.strokeStyle = alpha(colors.nominal, 0.10);

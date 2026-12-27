@@ -67,7 +67,7 @@ namespace dashboard_sc.Components.Widgets
 
                     await module.InvokeVoidAsync("SetValues", 
                        Id,
-                       Snap?.HeartRate,
+                       Snap?.HeartRate ?? 0,
                        ((Snap?.HeartRate ?? 0).ToString("0", CultureInfo.InvariantCulture) ?? "0") + " BPM"
                     );
                 }

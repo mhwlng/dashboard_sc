@@ -32,7 +32,7 @@ namespace dashboard_sc.Components.Widgets
 
         [Parameter] public required string Key { get; set; }
 
-        private float? Current { get; set; } = null;
+        private float? Current { get; set; } = 0;
         private string? Text { get; set; } = "0";
 
         private Task<IJSObjectReference>? _moduleReference;
