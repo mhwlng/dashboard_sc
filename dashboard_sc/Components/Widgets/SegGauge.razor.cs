@@ -1,10 +1,8 @@
 ﻿using dashboard_sc.Components.Layout;
 using dashboard_sc.Models;
 using dashboard_sc.Services;
-using Google.Protobuf.WellKnownTypes;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
-using MudBlazor.Extensions;
 using System.Globalization;
 
 
@@ -22,8 +20,6 @@ namespace dashboard_sc.Components.Widgets
 
         private TelemetrySnapshot? Snap { get; set; } = null!;
 
-        [Inject] private IJSRuntime? MyJsRuntime { get; set; }
-
         [Parameter] public required string Id { get; set; }
 
         [Parameter] public required string Key { get; set; }
@@ -35,96 +31,51 @@ namespace dashboard_sc.Components.Widgets
         private string? Text { get; set; } = "0";
 
 
-        private Task<IJSObjectReference>? _moduleReference;
-        private Task<IJSObjectReference>? ModuleReference
-        {
-            get
-            {
-                try
-                {
-                    if (MyJsRuntime != null)
-                        return _moduleReference ??= MyJsRuntime
-                            .InvokeAsync<IJSObjectReference>("import", "./Components/Widgets/SegGauge.razor.js")
-                            .AsTask();
-                }
-                catch
-                {
-                    // do nothing
-                }
+        private const int NumSegments = 20;
 
-                return null;
-            }
+
+        public static class Colors
+        {
+            public const string Nominal = "#00eebc";
+            public const string Caution = "#f0b430";
+            public const string Warning = "#ef4442";
         }
+
+        private static string FillColor(string scale, double v) => scale switch
+        {
+            "level" => v > 0.6 ? Colors.Nominal : v > 0.3 ? Colors.Caution : Colors.Warning,
+            "load" => v < 0.6 ? Colors.Nominal : v < 0.85 ? Colors.Caution : Colors.Warning,
+            "progress" => v >= 0.999 ? Colors.Nominal : Colors.Caution,
+            _ => throw new ArgumentOutOfRangeException(nameof(scale), scale, null)
+        };
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             await base.OnAfterRenderAsync(firstRender);
             if (firstRender)
             {
-                await Init(
-                    Id,
-                    Label
-                );
                 
                 //StateHasChanged();
             }
 
-            try
-            {
-                if (ModuleReference != null)
-                {
-                    var module = await ModuleReference;
-
-                    await module.InvokeVoidAsync("SetValues", 
-                       Id,
-                       Current,
-                       Text,
-                       Scale
-                    );
-                }
-            }
-            catch
-            {
-                // do nothing
-            }
         }
 
-        async Task Init(string id, string label)
-        {
-            try
-            {
-                if (ModuleReference != null)
-                {
-                    var module = await ModuleReference;
-
-                    await module.InvokeVoidAsync("Init",
-                        id,
-                        label
-
-                    );
-                }
-            }
-            catch
-            {
-                // do nothing
-            }
-        }
 
         protected override void OnInitialized()
         {
-            TelemetryService.SnapshotUpdated += OnTelemetrySnapshotUpdated;
+            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
         }
 
-        private void OnTelemetrySnapshotUpdated(TelemetrySnapshot? snap)
+        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
         {
             Snap = snap;
 
             Current = Key switch
             {
-                "Hull" => Snap?.HullHealthPct ?? 0,
-                "Shield" => Snap?.ShieldLevelPct ?? 0,
-                "Output" => Snap?.BoostOutputPct ?? 0,
-                "Reserves" => Snap?.BoostReservesPct ?? 0,
+                "hull" => Snap?.HullHealthPct ?? 0,
+                "shield" => Snap?.ShieldLevelPct ?? 0,
+                "output" => Snap?.BoostOutputPct ?? 0,
+                "reserves" => Snap?.BoostReservesPct ?? 0,
                 _ => (float)0.0
             };
 
@@ -137,16 +88,8 @@ namespace dashboard_sc.Components.Widgets
 
         public void Dispose()
         {
-            TelemetryService.SnapshotUpdated -= OnTelemetrySnapshotUpdated;
+            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
         }
 
-        public async ValueTask DisposeAsync()
-        {
-            if (_moduleReference != null)
-            {
-                var module = await _moduleReference;
-                await module.DisposeAsync();
-            }
-        }
     }
 }

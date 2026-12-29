@@ -18,6 +18,7 @@ namespace dashboard_sc.Models
     {
         private const int UiThrottleMs = 500; //250;
         private const int UiFastThrottleMs = 50;
+        private const int UiSlowThrottleMs = 1000;
 
         private readonly Lock _syncLock = new();
         private CancellationTokenSource? _cts;
@@ -61,6 +62,7 @@ namespace dashboard_sc.Models
         public event Action<TelemetrySnapshot>? SnapshotUpdated;
 
         public event Action<TelemetrySnapshot>? FastSnapshotUpdated;
+        public event Action<TelemetrySnapshot>? SlowSnapshotUpdated;
 
         public void ConfigureAndStart(string host, int port, string passphrase)
         {
@@ -270,6 +272,7 @@ namespace dashboard_sc.Models
                         var stream = call.ResponseStream;
                         var lastUiPublish = DateTime.MinValue;
                         var lastUiFastPublish = DateTime.MinValue;
+                        var lastUiSlowPublish = DateTime.MinValue;
                         bool firstFrameReceived = false;
 
                         while (await stream.MoveNext(token).ConfigureAwait(false))
@@ -295,6 +298,12 @@ namespace dashboard_sc.Models
                             {
                                 lastUiFastPublish = now;
                                 try { FastSnapshotUpdated?.Invoke(snapshot); } catch { }
+                            }
+
+                            if ((now - lastUiSlowPublish).TotalMilliseconds >= UiSlowThrottleMs)
+                            {
+                                lastUiSlowPublish = now;
+                                try { SlowSnapshotUpdated?.Invoke(snapshot); } catch { }
                             }
 
                         }

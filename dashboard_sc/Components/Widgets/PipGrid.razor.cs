@@ -106,10 +106,10 @@ namespace dashboard_sc.Components.Widgets
 
         protected override void OnInitialized()
         {
-            TelemetryService.SnapshotUpdated += OnTelemetrySnapshotUpdated;
+            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
         }
 
-        private void OnTelemetrySnapshotUpdated(TelemetrySnapshot? snap)
+        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
         {
             Snap = snap;
 
@@ -129,7 +129,7 @@ namespace dashboard_sc.Components.Widgets
 
         public void Dispose()
         {
-            TelemetryService.SnapshotUpdated -= OnTelemetrySnapshotUpdated;
+            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
         }
 
         public async ValueTask DisposeAsync()

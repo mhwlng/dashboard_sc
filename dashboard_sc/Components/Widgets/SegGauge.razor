@@ -1,3 +1,30 @@
-﻿<div id="@Id" style="width:348px;">
+﻿<div id="@Id" style="width:348px;" class="seg-gauge">
+
+    <span class="seg-gauge-label">@Label</span>
+    <div class="seg-gauge-track-wrap">
+        <div class="seg-gauge-track">
+            @{
+                var clamped = Math.Min(Math.Max(Current ?? 0, 0.0), 1);
+                var filled = Math.Round(clamped * NumSegments);
+
+                var color = FillColor(Scale, clamped);
+
+                for (var i = 0; i < NumSegments; i++)
+                {
+                    var style = i < filled ? $"background:{color};box-shadow:0 0 3px {color}40" : "";
+                    <span class="seg-gauge-seg" style="@style"></span>
+                }
+            }
+        </div>
+        <div class="seg-gauge-ticks">
+            @{
+                for (var i = 0; i <= NumSegments; i++)
+                {
+                    <span class="@(i%5 == 0? "seg-gauge-tick seg-gauge-tick--major": "seg-gauge-tick")"></span>
+                }
+            }
+        </div>
+    </div>
+    <span class="seg-gauge-value" id="seggauge1text">@Text</span>
 </div>
     

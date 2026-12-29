@@ -122,11 +122,11 @@ namespace dashboard_sc.Components.Widgets
             
             Current = Key switch
             {
-                "Health" => Snap?.HealthPct ?? 0,
-                "Oxygen" => Snap?.OxygenPct ?? 0,
-                "Hunger" => Snap?.HungerPct ?? 0,
-                "Thirst" => Snap?.ThirstPct ?? 0,
-                "BodyTemp" => Snap?.BodyTempC ?? 0,
+                "health" => Snap?.HealthPct ?? 0,
+                "oxygen" => Snap?.OxygenPct ?? 0,
+                "hunger" => Snap?.HungerPct ?? 0,
+                "thirst" => Snap?.ThirstPct ?? 0,
+                "bodytemp" => Snap?.BodyTempC ?? 0,
                 _ => (float)0.0
             };
             

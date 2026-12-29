@@ -208,3 +208,348 @@ body {
     flex-shrink: 0;
 }
 
+
+
+.panel-title,
+.ann-nominal .ann-label,
+.ann-caution .ann-label,
+.ann-warning .ann-label,
+.boost-chip--nominal,
+.boost-chip--warning,
+.conn-indicator.connected,
+.topbar-title,
+.launch-title {
+    text-shadow: 0 0 6px currentColor, 0 0 14px currentColor;
+}
+
+
+
+/* ── Annunciator grid (backlit rectangular cells) ── */
+
+.ann-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+    padding: var(--sp-1) 0;
+    background: #050810;
+}
+
+.ann-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-2) var(--sp-1);
+    min-height: 38px;
+    border: 1px solid rgba(139, 148, 158, 0.12);
+    border-radius: 1px;
+    /*background: var(--glass);*/
+    background: #181513;
+    text-align: center;
+    cursor: default;
+    transition: background 80ms, border-color 80ms, color 80ms, box-shadow 80ms;
+}
+
+.ann-label {
+    font-family: var(--font-data);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.2;
+    transition: color 80ms;
+}
+
+.ann-value {
+    font-family: var(--font-data);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 1px;
+    line-height: 1.2;
+    transition: color 80ms;
+}
+
+/* Nominal — teal backlight */
+.ann-nominal {
+    background: var(--nominal-muted);
+    border-color: rgba(0, 212, 170, 0.30);
+    box-shadow: inset 0 0 10px rgba(0, 212, 170, 0.06);
+}
+
+    .ann-nominal .ann-label,
+    .ann-nominal .ann-value {
+        color: var(--nominal);
+    }
+
+/* Caution — amber backlight */
+.ann-caution {
+    background: var(--caution-muted);
+    border-color: rgba(224, 165, 38, 0.30);
+    box-shadow: inset 0 0 10px rgba(224, 165, 38, 0.06);
+}
+
+    .ann-caution .ann-label,
+    .ann-caution .ann-value {
+        color: var(--caution);
+    }
+
+/* Warning — red backlight */
+.ann-warning {
+    background: rgba(218, 54, 51, 0.12);
+    border-color: rgba(218, 54, 51, 0.35);
+    box-shadow: inset 0 0 10px rgba(218, 54, 51, 0.08);
+}
+
+    .ann-warning .ann-label,
+    .ann-warning .ann-value {
+        color: var(--warning);
+    }
+
+/* Minor flash — amber hard blink, 300ms */
+.ann-flash-minor {
+    animation: ann-blink-caution 300ms linear infinite;
+}
+
+@keyframes ann-blink-caution {
+    0%, 49.9% {
+        background: rgba(224, 165, 38, 0.14);
+        border-color: rgba(224, 165, 38, 0.40);
+        box-shadow: inset 0 0 12px rgba(224, 165, 38, 0.10);
+    }
+
+    50%, 100% {
+        background: var(--glass);
+        border-color: rgba(139, 148, 158, 0.12);
+        box-shadow: none;
+    }
+}
+
+.ann-flash-minor .ann-label,
+.ann-flash-minor .ann-value {
+    animation: ann-text-caution 300ms linear infinite;
+}
+
+@keyframes ann-text-caution {
+    0%, 49.9% {
+        color: var(--caution);
+    }
+
+    50%, 100% {
+        color: var(--text-muted);
+    }
+}
+
+/* Major flash — red hard blink, 150ms (urgent!) */
+.ann-flash-major {
+    animation: ann-blink-warning 150ms linear infinite;
+}
+
+@keyframes ann-blink-warning {
+    0%, 49.9% {
+        background: rgba(218, 54, 51, 0.18);
+        border-color: rgba(218, 54, 51, 0.50);
+        box-shadow: inset 0 0 14px rgba(218, 54, 51, 0.12), 0 0 6px rgba(218, 54, 51, 0.08);
+    }
+
+    50%, 100% {
+        background: var(--glass);
+        border-color: rgba(139, 148, 158, 0.12);
+        box-shadow: none;
+    }
+}
+
+.ann-flash-major .ann-label,
+.ann-flash-major .ann-value {
+    animation: ann-text-warning 150ms linear infinite;
+}
+
+@keyframes ann-text-warning {
+    0%, 49.9% {
+        color: #ff4844;
+    }
+
+    50%, 100% {
+        color: var(--text-muted);
+    }
+}
+
+
+.status-on .status-dot-indicator {
+    box-shadow: 0 0 4px currentColor, 0 0 10px currentColor;
+}
+
+
+/* ── Status grid ── */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--sp-2) var(--sp-3);
+    padding: var(--sp-2) 0;
+    background: #050810;
+}
+
+.status-grid-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--radius);
+    /*background: var(--surface-inset);*/
+    border: 1px solid transparent;
+    transition: background 80ms, border-color 80ms;
+}
+
+.status-grid-cell.status-on {
+    background: rgba(0, 212, 170, 0.06);
+    border-color: rgba(0, 212, 170, 0.18);
+}
+
+.status-grid-cell.status-off {
+    /*background: var(--surface-inset);*/
+    border-color: transparent;
+}
+
+.status-dot-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+    transition: background var(--transition-fast);
+}
+
+.status-on .status-dot-indicator {
+    box-shadow: 0 0 4px rgba(0, 212, 170, 0.30);
+}
+
+.status-grid-label {
+    font-family: var(--font-data);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+    transition: color 80ms;
+}
+
+.status-on .status-grid-label {
+    color: var(--text-primary);
+}
+
+.status-off .status-grid-label {
+    color: var(--text-tertiary);
+}
+/* Soft pulse when toggle state changes */
+@keyframes status-toggle-pulse {
+    0% {
+        box-shadow: 0 0 0 2px rgba(0, 212, 170, 0.35);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0px rgba(0, 212, 170, 0);
+    }
+}
+
+.status-grid-cell.status-pulsed {
+    animation: status-toggle-pulse 1200ms ease-out;
+}
+
+.status-flashing {
+    animation: status-flash 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes status-flash {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.2;
+    }
+}
+
+/* Status dot change highlight */
+@keyframes dot-outline-pulse {
+    0% {
+        box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0px rgba(0, 212, 170, 0);
+    }
+}
+
+.status-changed {
+    animation: dot-outline-pulse 500ms ease-out;
+}
+
+
+/* ── Boost status chips (annunciator-inspired backlit pills) ── */
+.boost-status-row {
+    display: flex;
+    gap: 3px;
+    margin-top: var(--sp-2);
+}
+
+.boost-chip {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-1);
+    padding: 5px var(--sp-2);
+    border: 1px solid rgba(139, 148, 158, 0.12);
+    border-radius: 1px;
+    background: var(--glass);
+    font-family: var(--font-data);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    cursor: default;
+    transition: background 80ms, border-color 80ms, box-shadow 80ms;
+}
+
+.boost-chip-tag {
+    color: inherit;
+    opacity: 0.6;
+}
+
+.boost-chip-label {
+    color: inherit;
+}
+
+/* Off — dark, muted (default / inactive state) */
+.boost-chip--off {
+    background: var(--glass);
+    border-color: rgba(139, 148, 158, 0.12);
+    color: var(--text-tertiary);
+}
+
+/* Nominal — teal backlight (engaged) */
+.boost-chip--nominal {
+    background: var(--nominal-muted);
+    border-color: rgba(0, 212, 170, 0.30);
+    box-shadow: inset 0 0 8px rgba(0, 212, 170, 0.06);
+    color: var(--nominal);
+}
+
+/* Warning — red backlight (critical) */
+.boost-chip--warning {
+    background: rgba(218, 54, 51, 0.12);
+    border-color: rgba(218, 54, 51, 0.35);
+    box-shadow: inset 0 0 8px rgba(218, 54, 51, 0.08);
+    color: var(--warning);
+}
+
+/* Caution — amber backlight (e.g. master mode still spooling) */
+.boost-chip--caution {
+    background: var(--caution-muted);
+    border-color: var(--caution);
+    color: var(--caution);
+}
+

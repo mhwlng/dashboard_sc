@@ -1,0 +1,33 @@
+﻿@using dashboard_sc.Models
+@{
+
+    var cellStyle = "";
+
+    switch (Current)
+
+    {
+        case AnnunciatorLevel.Unspecified:
+        case AnnunciatorLevel.Off:
+            cellStyle = "";
+            break;
+        case AnnunciatorLevel.Nominal:
+            cellStyle = "ann-nominal";
+            break;
+        case AnnunciatorLevel.MajorFlashing:
+            cellStyle = "ann-flash-major";
+            break;
+        case AnnunciatorLevel.MajorOn:
+            cellStyle = "ann-warning";
+            break;
+        case AnnunciatorLevel.MinorFlashing:
+            cellStyle = "ann-flash-minor";
+            break;
+        case AnnunciatorLevel.MinorOn:
+            cellStyle = "ann-caution";
+            break;
+    }
+}
+
+<div class="ann-cell @cellStyle">
+    <span class="ann-label">@Label</span>
+</div>

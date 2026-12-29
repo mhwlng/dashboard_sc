@@ -1,0 +1,11 @@
+﻿@{
+    var style = (Current?.Enabled == true && Current?.Active == false) ? "background-color:rgb(240, 180, 48)" :
+        (Current?.Enabled == true ? "background-color: rgb(0, 238, 188);" : "background-color: rgb(54, 59, 68);");
+
+}
+
+<div class="status-grid-cell @(Current?.Active == true ? "status-on" : "status-off")">
+    
+    <span class="status-dot-indicator" style="@style"></span>
+    <span class="status-grid-label">@Label</span>
+</div>

@@ -38,38 +38,106 @@
     <p>@Snap?.TimestampUtc</p>
 
 
-
-    <HeadingIndicator Id="headingindicator1" />
     <br/>
     <AltitudeTape Id="altitudetape1" />
+
     <br/>
     <div style="display:flex">
-        <Dial Id="dial1" Key="Health" Max="100" Label="HEALTH" />
-        <Dial Id="dial2" Key="Oxygen" Max="100"Label="OXYGEN" Unit="%" />
-        <Dial Id="dial3" Key="Hunger" Max="100" Label="HUNGER" />
-        <Dial Id="dial4" Key="Thirst" Max="100" Label="THIRST" />
-        <Dial Id="dial5" Key="BodyTemp" Max="60" BodyTemp="true" Label="BODY TEMP" Unit="°" />
+        <Dial Id="dial1" Key="health" Max="100" Label="HEALTH" />
+        <Dial Id="dial2" Key="oxygen" Max="100"Label="OXYGEN" Unit="%" />
+        <Dial Id="dial3" Key="hunger" Max="100" Label="HUNGER" />
+        <Dial Id="dial4" Key="thirst" Max="100" Label="THIRST" />
+        <Dial Id="dial5" Key="bodytemp" Max="60" BodyTemp="true" Label="BODY TEMP" Unit="°" />
     </div>
+
+    <br/>
+    <HeadingIndicator Id="headingindicator1" />
+    
     <br />
     <GForceDial Id="gforcedial1" />
-    <br />
-    <HeartRate Id="heartrate1" />
 
     <br />
-    <div class="panel-content">
-        <SegGauge Id="seggauge1" Key="Hull" Label="HULL" Scale="level" />
-        <SegGauge Id="seggauge2" Key="Shield" Label="SHIELD" Scale="level" />
-    </div>
-    <br />
-    <div class="panel-content">
-        <SegGauge Id="seggauge3" Key="Output" Label="OUTPUT" Scale="level" />
-        <SegGauge Id="seggauge4" Key="Reserves" Label="RESERVES" Scale="level" />
-    </div>
+    <HeartRate Id="heartrate1" />
 
     <br />
     <PipGrid Id="pipgrid1" Key="h2fuel" Label="H2 FUEL"/>
     <br />
     <PipGrid Id="pipgrid2" Key="qfuel" Label="Q FUEL"/>
+    
+    
+    <br />
+    <div class="panel-content">
+        <SegGauge Key="hull" Label="HULL" Scale="level" />
+        <SegGauge Key="shield" Label="SHIELD" Scale="level" />
+    </div>
+    <br />
+    <div class="panel-content">
+        <SegGauge Key="output" Label="OUTPUT" Scale="level" />
+        <SegGauge Key="reserves" Label="RESERVES" Scale="level" />
+    </div>
+
+    <br />
+    <div class="ann-grid" style="grid-template-columns: repeat(5, 1fr);width:348px;">
+        <AnnunciatorCell Key="pwr" Label="PWR" />
+        <AnnunciatorCell Key="wpn" Label="WPN" />
+        <AnnunciatorCell Key="thr" Label="THR" />
+        <AnnunciatorCell Key="shld" Label="SHLD" />
+        <AnnunciatorCell Key="cool" Label="COOL" />
+        <AnnunciatorCell Key="qdrv" Label="QDRV" />
+        <AnnunciatorCell Key="radr" Label="RADR" />
+        <AnnunciatorCell Key="prox" Label="PROX" />
+        <AnnunciatorCell Key="hit" Label="HIT" />
+        <AnnunciatorCell Key="misl" Label="MISL" />
+    </div>
+    
+    <br />
+    <div class="status-grid" style="width:348px;">
+        <StatusCell Key="powerplants" Label="Powerplants" />
+        <StatusCell Key="engines" Label="Engines" />
+        <StatusCell Key="weapons" Label="Weapons" />
+        <StatusCell Key="coolers" Label="Coolers" />
+        <StatusCell Key="lifesupport" Label="Life Support" />
+        <StatusCell Key="gravitygen" Label="Gravity Gen" />
+        <StatusCell Key="sensors" Label="Sensors" />
+        <StatusCell Key="shieldgen" Label="Shield Gen" />
+        <StatusCell Key="shieldemit" Label="Shield Emit" />
+    </div>
+    <br />
+    
+    <div class="status-grid"  style="width:348px;">
+        <StatusCell Key="coupled" Label="Coupled" />
+        <StatusCell Key="esp" Label="ESP" />
+        <StatusCell Key="gravcomp" Label="Grav Comp" />
+        <StatusCell Key="gsafe" Label="G-Safe" />
+        <StatusCell Key="cruise" Label="Cruise" />
+        <StatusCell Key="spacebrakeboost" Label="Spacebrake Boost" />
+        <StatusCell Key="speedlimiter" Label="Speed Limiter" />
+        <StatusCell Key="proxassist" Label="Prox Assist" />
+        <StatusCell Key="proxlanding" Label="Prox Landing" />
+        <StatusCell Key="stability" Label="Stability" />
+        <StatusCell Key="core" Label="Core" />
+        <StatusCell Key="hudscm" Label="HUD SCM" />
+        <StatusCell Key="hudnav" Label="HUD NAV" />
+        <StatusCell Key="hudlabels" Label="HUD Labels" />
+        <StatusCell Key="coursepred" Label="Course Pred" />
+        <StatusCell Key="windcomp" Label="Wind Comp" />
+        <StatusCell Key="gsafeboostoff" Label="G-Safe Boost Off" />
+        <StatusCell Key="cmdbehaviour" Label="Cmd Behaviour" />
+    </div>
+    
+    
+    <br />
+    
+    <div class="boost-status-row" style="width:348px;">
+        <Chip Key="mode" Label="MODE" />
+        <Chip Key="spool" Label="SPOOL" />
+    </div>
+
 
 </MudPaper>
+
+
+        
+
+        
 
