@@ -274,16 +274,30 @@ body {
 }
 
 /* Nominal — teal backlight */
+.ann-unspecified {
+    /*background: var(--nominal-muted);*/
+    background: #050810;
+    border-color: rgba(0, 212, 170, 0.30);
+    box-shadow: inset 0 0 10px rgba(0, 212, 170, 0.06);
+}
+
+    .ann-unspecified .ann-label,
+    .ann-unspecified .ann-value {
+        /*color: var(--nominal);*/
+    }
+
+
+/* Nominal — teal backlight */
 .ann-nominal {
     background: var(--nominal-muted);
     border-color: rgba(0, 212, 170, 0.30);
     box-shadow: inset 0 0 10px rgba(0, 212, 170, 0.06);
 }
 
-    .ann-nominal .ann-label,
-    .ann-nominal .ann-value {
-        color: var(--nominal);
-    }
+.ann-nominal .ann-label,
+.ann-nominal .ann-value {
+    color: var(--nominal);
+}
 
 /* Caution — amber backlight */
 .ann-caution {
@@ -292,10 +306,10 @@ body {
     box-shadow: inset 0 0 10px rgba(224, 165, 38, 0.06);
 }
 
-    .ann-caution .ann-label,
-    .ann-caution .ann-value {
-        color: var(--caution);
-    }
+.ann-caution .ann-label,
+.ann-caution .ann-value {
+    color: var(--caution);
+}
 
 /* Warning — red backlight */
 .ann-warning {
@@ -304,10 +318,10 @@ body {
     box-shadow: inset 0 0 10px rgba(218, 54, 51, 0.08);
 }
 
-    .ann-warning .ann-label,
-    .ann-warning .ann-value {
-        color: var(--warning);
-    }
+.ann-warning .ann-label,
+.ann-warning .ann-value {
+    color: var(--warning);
+}
 
 /* Minor flash — amber hard blink, 300ms */
 .ann-flash-minor {
