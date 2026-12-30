@@ -20,7 +20,7 @@ namespace dashboard_sc.Components.Widgets
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
 
-        private TelemetrySnapshot? Snap { get; set; } = null!;
+        [Parameter] public required TelemetrySnapshot? Data { get; set; } = null!;
 
         [Parameter] public required string Key { get; set; }
         [Parameter] public required string Label { get; set; }
@@ -34,74 +34,60 @@ namespace dashboard_sc.Components.Widgets
             await base.OnAfterRenderAsync(firstRender);
             if (firstRender)
             {
-           
-                
                 //StateHasChanged();
             }
 
         }
 
-
-        protected override void OnInitialized()
+        public override Task SetParametersAsync(ParameterView parameters)
         {
-            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
-        }
-
-        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
-        {
-            Snap = snap;
+            parameters.SetParameterProperties(this);
 
             Current = Key switch
             {
-                "powerplants" => new AvailabilitySnapshot() { Active = Snap?.PowerPlantsOn ?? false, Enabled = Snap?.PowerPlantsOn ?? false },
-                "engines"  => new AvailabilitySnapshot() { Active = Snap?.EnginesOn ?? false, Enabled = Snap?.EnginesOn ?? false },
-                "weapons"  => new AvailabilitySnapshot() { Active = Snap?.WeaponsPowerOn ?? false, Enabled = Snap?.WeaponsPowerOn ?? false },
-                "coolers"  => new AvailabilitySnapshot() { Active = Snap?.CoolersOn ?? false, Enabled = Snap?.CoolersOn ?? false },
-                "lifesupport"  => new AvailabilitySnapshot() { Active = Snap?.LifeSupportOn ?? false, Enabled = Snap?.LifeSupportOn ?? false },
-                "gravitygen"  => new AvailabilitySnapshot() { Active = Snap?.GravityGeneratorsOn ?? false, Enabled = Snap?.GravityGeneratorsOn ?? false },
-                "sensors"  => new AvailabilitySnapshot() { Active = Snap?.SensorsOn ?? false, Enabled = Snap?.SensorsOn ?? false },
-                "shieldgen"  => new AvailabilitySnapshot() { Active = Snap?.ShieldsPowerOn ?? false, Enabled = Snap?.ShieldsPowerOn ?? false },
-                "shieldemit" => new AvailabilitySnapshot() { Active = Snap?.ShieldEmittersOn ?? false, Enabled = Snap?.ShieldEmittersOn ?? false },
-                "coupled"  => Snap?.FlightSettings?.IfcsCoupled,
-                "esp"  => Snap?.FlightSettings?.IfcsEsp,
-                "gravcomp"  => Snap?.FlightSettings?.IfcsGravityComp,
-                "gsafe"  => Snap?.FlightSettings?.IfcsGSafe,
-                "cruise"  => Snap?.FlightSettings?.IfcsCruiseMode,
-                "spacebrakeboost" => new AvailabilitySnapshot(){ Active = Snap?.FlightSettings?.SpacebrakeEnablesBoost ?? false, Enabled = Snap?.FlightSettings?.SpacebrakeEnablesBoost ?? false },
-                "speedlimiter"  => Snap?.FlightSettings?.IfcsSpeedLimiter,
-                "proxassist"  => Snap?.FlightSettings?.IfcsProximityAssist,
-                "proxlanding"  => Snap?.FlightSettings?.IfcsProximityAssistLanding,
-                "stability"  => Snap?.FlightSettings?.IfcsStability,
-                "core"  => Snap?.FlightSettings?.IfcsCore,
-                "hudscm"  => new AvailabilitySnapshot() { Active = Snap?.FlightSettings?.AdvancedHudScm ?? false, Enabled = Snap?.FlightSettings?.AdvancedHudScm ?? false },
-                "hudnav"  => new AvailabilitySnapshot() { Active = Snap?.FlightSettings?.AdvancedHudNav ?? false, Enabled = Snap?.FlightSettings?.AdvancedHudNav ?? false },
-                "hudlabels"  => new AvailabilitySnapshot() { Active = Snap?.FlightSettings?.AdvancedHudLabels ?? false, Enabled = Snap?.FlightSettings?.AdvancedHudLabels ?? false },
-                "coursepred"  => new AvailabilitySnapshot() { Active = Snap?.FlightSettings?.CoursePrediction ?? false, Enabled = Snap?.FlightSettings?.CoursePrediction ?? false },
-                "windcomp"  => Snap?.FlightSettings?.IfcsWindComp,
-                "gsafeboostoff"  => new AvailabilitySnapshot() { Active = Snap?.FlightSettings?.GSafeDisabledByBoost ?? false, Enabled = Snap?.FlightSettings?.GSafeDisabledByBoost ?? false },
-                "cmdbehaviour" => Snap?.FlightSettings?.IfcsCommandBehaviour,
+                "powerplants" => new AvailabilitySnapshot() { Active = Data?.PowerPlantsOn ?? false, Enabled = Data?.PowerPlantsOn ?? false },
+                "engines" => new AvailabilitySnapshot() { Active = Data?.EnginesOn ?? false, Enabled = Data?.EnginesOn ?? false },
+                "weapons" => new AvailabilitySnapshot() { Active = Data?.WeaponsPowerOn ?? false, Enabled = Data?.WeaponsPowerOn ?? false },
+                "coolers" => new AvailabilitySnapshot() { Active = Data?.CoolersOn ?? false, Enabled = Data?.CoolersOn ?? false },
+                "lifesupport" => new AvailabilitySnapshot() { Active = Data?.LifeSupportOn ?? false, Enabled = Data?.LifeSupportOn ?? false },
+                "gravitygen" => new AvailabilitySnapshot() { Active = Data?.GravityGeneratorsOn ?? false, Enabled = Data?.GravityGeneratorsOn ?? false },
+                "sensors" => new AvailabilitySnapshot() { Active = Data?.SensorsOn ?? false, Enabled = Data?.SensorsOn ?? false },
+                "shieldgen" => new AvailabilitySnapshot() { Active = Data?.ShieldsPowerOn ?? false, Enabled = Data?.ShieldsPowerOn ?? false },
+                "shieldemit" => new AvailabilitySnapshot() { Active = Data?.ShieldEmittersOn ?? false, Enabled = Data?.ShieldEmittersOn ?? false },
+                "coupled" => Data?.FlightSettings?.IfcsCoupled,
+                "esp" => Data?.FlightSettings?.IfcsEsp,
+                "gravcomp" => Data?.FlightSettings?.IfcsGravityComp,
+                "gsafe" => Data?.FlightSettings?.IfcsGSafe,
+                "cruise" => Data?.FlightSettings?.IfcsCruiseMode,
+                "spacebrakeboost" => new AvailabilitySnapshot() { Active = Data?.FlightSettings?.SpacebrakeEnablesBoost ?? false, Enabled = Data?.FlightSettings?.SpacebrakeEnablesBoost ?? false },
+                "speedlimiter" => Data?.FlightSettings?.IfcsSpeedLimiter,
+                "proxassist" => Data?.FlightSettings?.IfcsProximityAssist,
+                "proxlanding" => Data?.FlightSettings?.IfcsProximityAssistLanding,
+                "stability" => Data?.FlightSettings?.IfcsStability,
+                "core" => Data?.FlightSettings?.IfcsCore,
+                "hudscm" => new AvailabilitySnapshot() { Active = Data?.FlightSettings?.AdvancedHudScm ?? false, Enabled = Data?.FlightSettings?.AdvancedHudScm ?? false },
+                "hudnav" => new AvailabilitySnapshot() { Active = Data?.FlightSettings?.AdvancedHudNav ?? false, Enabled = Data?.FlightSettings?.AdvancedHudNav ?? false },
+                "hudlabels" => new AvailabilitySnapshot() { Active = Data?.FlightSettings?.AdvancedHudLabels ?? false, Enabled = Data?.FlightSettings?.AdvancedHudLabels ?? false },
+                "coursepred" => new AvailabilitySnapshot() { Active = Data?.FlightSettings?.CoursePrediction ?? false, Enabled = Data?.FlightSettings?.CoursePrediction ?? false },
+                "windcomp" => Data?.FlightSettings?.IfcsWindComp,
+                "gsafeboostoff" => new AvailabilitySnapshot() { Active = Data?.FlightSettings?.GSafeDisabledByBoost ?? false, Enabled = Data?.FlightSettings?.GSafeDisabledByBoost ?? false },
+                "cmdbehaviour" => Data?.FlightSettings?.IfcsCommandBehaviour,
 
-                "fallbackconvergencedistance" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.FallbackConvergenceDistance ?? false, Enabled = Snap?.WeaponsSettings?.FallbackConvergenceDistance ?? false },
-                "magnifiedui" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.MagnifiedUi ?? false, Enabled = Snap?.WeaponsSettings?.MagnifiedUi ?? false },
-                "precisionlines" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.PrecisionLines ?? false, Enabled = Snap?.WeaponsSettings?.PrecisionLines ?? false },
-                "staggeredfire" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.StaggeredFire ?? false, Enabled = Snap?.WeaponsSettings?.StaggeredFire ?? false },
-                "uselagpips" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.UseLagPips ?? false, Enabled = Snap?.WeaponsSettings?.UseLagPips ?? false },
-                "usesinglepips" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.UseSinglePips ?? false, Enabled = Snap?.WeaponsSettings?.UseSinglePips ?? false },
-                "usefadingpips" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.UseFadingPips ?? false, Enabled = Snap?.WeaponsSettings?.UseFadingPips ?? false },
-                "gimbalslocked" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.GimbalsLocked ?? false, Enabled = Snap?.WeaponsSettings?.GimbalsLocked ?? false },
+                "fallbackconvergencedistance" => new AvailabilitySnapshot() { Active = Data?.WeaponsSettings?.FallbackConvergenceDistance ?? false, Enabled = Data?.WeaponsSettings?.FallbackConvergenceDistance ?? false },
+                "magnifiedui" => new AvailabilitySnapshot() { Active = Data?.WeaponsSettings?.MagnifiedUi ?? false, Enabled = Data?.WeaponsSettings?.MagnifiedUi ?? false },
+                "precisionlines" => new AvailabilitySnapshot() { Active = Data?.WeaponsSettings?.PrecisionLines ?? false, Enabled = Data?.WeaponsSettings?.PrecisionLines ?? false },
+                "staggeredfire" => new AvailabilitySnapshot() { Active = Data?.WeaponsSettings?.StaggeredFire ?? false, Enabled = Data?.WeaponsSettings?.StaggeredFire ?? false },
+                "uselagpips" => new AvailabilitySnapshot() { Active = Data?.WeaponsSettings?.UseLagPips ?? false, Enabled = Data?.WeaponsSettings?.UseLagPips ?? false },
+                "usesinglepips" => new AvailabilitySnapshot() { Active = Data?.WeaponsSettings?.UseSinglePips ?? false, Enabled = Data?.WeaponsSettings?.UseSinglePips ?? false },
+                "usefadingpips" => new AvailabilitySnapshot() { Active = Data?.WeaponsSettings?.UseFadingPips ?? false, Enabled = Data?.WeaponsSettings?.UseFadingPips ?? false },
+                "gimbalslocked" => new AvailabilitySnapshot() { Active = Data?.WeaponsSettings?.GimbalsLocked ?? false, Enabled = Data?.WeaponsSettings?.GimbalsLocked ?? false },
 
                 _ => new AvailabilitySnapshot() { Active = false, Enabled = false }
             };
 
-            
-            this.InvokeAsync(this.StateHasChanged);
-        }
 
-        public void Dispose()
-        {
-            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
+            return base.SetParametersAsync(ParameterView.Empty);
         }
-
 
     }
 }

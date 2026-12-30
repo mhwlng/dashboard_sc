@@ -63,10 +63,10 @@ namespace dashboard_sc.Components.Pages
 
         protected override void OnInitialized()
         {
-            TelemetryService.SnapshotUpdated += OnTelemetrySnapshotUpdated;
+            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
         }
 
-        private void OnTelemetrySnapshotUpdated(TelemetrySnapshot? snap)
+        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
         {
             Snap = snap;
 
@@ -75,7 +75,7 @@ namespace dashboard_sc.Components.Pages
 
         public void Dispose()
         {
-            TelemetryService.SnapshotUpdated -= OnTelemetrySnapshotUpdated;
+            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
         }
 
 

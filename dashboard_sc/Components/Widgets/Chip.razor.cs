@@ -18,7 +18,7 @@ namespace dashboard_sc.Components.Widgets
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
 
-        private TelemetrySnapshot? Snap { get; set; } = null!;
+        [Parameter] public required TelemetrySnapshot? Data { get; set; } = null!;
 
         [Parameter] public required string Key { get; set; }
         [Parameter] public required string Label { get; set; }
@@ -40,35 +40,25 @@ namespace dashboard_sc.Components.Widgets
          
         }
 
-        protected override void OnInitialized()
+        public override Task SetParametersAsync(ParameterView parameters)
         {
-            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
-        }
-
-        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
-        {
-            Snap = snap;
+            parameters.SetParameterProperties(this);
 
             Current = Key switch
             {
-                "mode" => Snap?.MasterMode,
-                "spool" => Snap?.MasterModeSpooled == true ? "READY" : "SPOOLING",
+                "mode" => Data?.MasterMode,
+                "spool" => Data?.MasterModeSpooled == true ? "READY" : "SPOOLING",
                 _ => "-"
             };
 
             CurrentStyle = Key switch
             {
-                "mode" => Snap?.MasterMode == "-" ? "off" : "nominal",
-                "spool" => Snap?.MasterModeSpooled == true ? "nominal" : "caution",
+                "mode" => Data?.MasterMode == "-" ? "off" : "nominal",
+                "spool" => Data?.MasterModeSpooled == true ? "nominal" : "caution",
                 _ => "-"
             };
 
-            this.InvokeAsync(this.StateHasChanged);
-        }
-
-        public void Dispose()
-        {
-            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
+            return base.SetParametersAsync(ParameterView.Empty);
         }
 
       

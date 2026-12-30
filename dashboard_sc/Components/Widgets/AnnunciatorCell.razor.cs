@@ -3,6 +3,7 @@ using dashboard_sc.Models;
 using dashboard_sc.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using System.Buffers;
 using System.Globalization;
 
 
@@ -18,7 +19,7 @@ namespace dashboard_sc.Components.Widgets
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
 
-        private TelemetrySnapshot? Snap { get; set; } = null!;
+        [Parameter] public required TelemetrySnapshot? Data { get; set; } = null!;
 
         [Parameter] public required string Key { get; set; }
         [Parameter] public required string Label { get; set; }
@@ -35,30 +36,25 @@ namespace dashboard_sc.Components.Widgets
 
         }
 
-        protected override void OnInitialized()
+        public override Task SetParametersAsync(ParameterView parameters)
         {
-            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
-        }
-
-        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
-        {
-            Snap = snap;
+            parameters.SetParameterProperties(this);
 
             Current = Key switch
             {
-                "pwr" => Snap?.Annunciators?.Pwr,
-                "wpn"  => Snap?.Annunciators?.Wpn,
-                "thr" => Snap?.Annunciators?.Thr,
-                "shld" => Snap?.Annunciators?.Shld,
-                "cool" => Snap?.Annunciators?.Cool,
-                "qdrv" => Snap?.Annunciators?.Qdrv,
-                "radr" => Snap?.Annunciators?.Radr,
-                "prox" => Snap?.Annunciators?.Prox,
-                "hit" => Snap?.Annunciators?.Hit,
-                "misl" => Snap?.Annunciators?.Misl,
+                "pwr" => Data?.Annunciators?.Pwr,
+                "wpn" => Data?.Annunciators?.Wpn,
+                "thr" => Data?.Annunciators?.Thr,
+                "shld" => Data?.Annunciators?.Shld,
+                "cool" => Data?.Annunciators?.Cool,
+                "qdrv" => Data?.Annunciators?.Qdrv,
+                "radr" => Data?.Annunciators?.Radr,
+                "prox" => Data?.Annunciators?.Prox,
+                "hit" => Data?.Annunciators?.Hit,
+                "misl" => Data?.Annunciators?.Misl,
 
                 "gear" =>
-                    Snap?.LandingGearState switch
+                    Data?.LandingGearState switch
                     {
                         "" => AnnunciatorLevel.Unspecified,
                         "Deploying" => AnnunciatorLevel.MinorFlashing,
@@ -67,7 +63,7 @@ namespace dashboard_sc.Components.Widgets
                         _ => AnnunciatorLevel.Off
                     }, //   "Up",  "Deploying",  "Down", "Retracting",
                 "vtol" =>
-                    Snap?.VtolState switch
+                    Data?.VtolState switch
                     {
                         "" => AnnunciatorLevel.Unspecified,
                         "Deploying" => AnnunciatorLevel.MinorFlashing,
@@ -76,7 +72,7 @@ namespace dashboard_sc.Components.Widgets
                         _ => AnnunciatorLevel.Off
                     }, //   "Up",  "Deploying",  "Down", "Retracting",
                 "xform" =>
-                    Snap?.TransformationState switch
+                    Data?.TransformationState switch
                     {
                         "" => AnnunciatorLevel.Unspecified,
                         "Deploying" => AnnunciatorLevel.MinorFlashing,
@@ -85,21 +81,16 @@ namespace dashboard_sc.Components.Widgets
                         _ => AnnunciatorLevel.Off
                     }, //   "Up",  "Deploying",  "Down", "Retracting",
 
-                "doors" => Snap?.DoorsOpenState == "Open" ? AnnunciatorLevel.Nominal : AnnunciatorLevel.Off, //  "Open" : "Closed";
-                "locks" => Snap?.DoorsLockState ==  "Locked" ? AnnunciatorLevel.Nominal : AnnunciatorLevel.Off, // "Locked" : "Unlocked";
+                "doors" => Data?.DoorsOpenState == "Open" ? AnnunciatorLevel.Nominal : AnnunciatorLevel.Off, //  "Open" : "Closed";
+                "locks" => Data?.DoorsLockState == "Locked" ? AnnunciatorLevel.Nominal : AnnunciatorLevel.Off, // "Locked" : "Unlocked";
 
-                "lamp" => Snap?.FlightSettings?.FlightLightAmplification == true ? AnnunciatorLevel.Nominal : AnnunciatorLevel.Off,
-                "lights" => Snap?.LightsEnabled == true ? AnnunciatorLevel.Nominal : AnnunciatorLevel.Off,
+                "lamp" => Data?.FlightSettings?.FlightLightAmplification == true ? AnnunciatorLevel.Nominal : AnnunciatorLevel.Off,
+                "lights" => Data?.LightsEnabled == true ? AnnunciatorLevel.Nominal : AnnunciatorLevel.Off,
 
                 _ => AnnunciatorLevel.Off
             };
 
-            this.InvokeAsync(this.StateHasChanged);
-        }
-
-        public void Dispose()
-        {
-            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
+            return base.SetParametersAsync(ParameterView.Empty);
         }
 
     }
