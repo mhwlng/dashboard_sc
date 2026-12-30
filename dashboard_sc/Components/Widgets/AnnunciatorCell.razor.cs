@@ -36,9 +36,8 @@ namespace dashboard_sc.Components.Widgets
 
         }
 
-        public override Task SetParametersAsync(ParameterView parameters)
+        protected override void OnParametersSet()
         {
-            parameters.SetParameterProperties(this);
 
             Current = Key switch
             {
@@ -90,7 +89,6 @@ namespace dashboard_sc.Components.Widgets
                 _ => AnnunciatorLevel.Off
             };
 
-            return base.SetParametersAsync(ParameterView.Empty);
         }
 
     }

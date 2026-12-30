@@ -18,8 +18,7 @@ namespace dashboard_sc.Components.Pages
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
 
-        private TelemetrySnapshot? Snap { get; set; } = null!;
-
+        private TelemetrySnapshot? Data { get; set; } = null!;
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
@@ -63,19 +62,20 @@ namespace dashboard_sc.Components.Pages
 
         protected override void OnInitialized()
         {
-            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
+            TelemetryService.FastSnapshotUpdated += OnTelemetryFastSnapshotUpdated;
+
         }
 
-        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
+
+        private void OnTelemetryFastSnapshotUpdated(TelemetrySnapshot? snap)
         {
-            Snap = snap;
+            Data = snap;
 
             this.InvokeAsync(this.StateHasChanged);
         }
-
         public void Dispose()
         {
-            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
+            TelemetryService.FastSnapshotUpdated -= OnTelemetryFastSnapshotUpdated;
         }
 
 

@@ -20,9 +20,9 @@ namespace dashboard_sc.Components.Widgets
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
 
-        private TelemetrySnapshot? Snap { get; set; } = null!;
-
         [Inject] private IJSRuntime? MyJsRuntime { get; set; }
+
+        [Parameter] public required TelemetrySnapshot? Data { get; set; } = null!;
 
         [Parameter] public required string Id { get; set; }
         [Parameter] public required string Key { get; set; }
@@ -70,11 +70,11 @@ namespace dashboard_sc.Components.Widgets
                 {
                     var module = await ModuleReference;
 
-                    await module.InvokeVoidAsync("SetValues", 
-                       Id,
-                       Current,
-                       Label,
-                       Text
+                    await module.InvokeVoidAsync("SetValues",
+                        Id,
+                        Current,
+                        Label,
+                        Text
                     );
                 }
             }
@@ -104,41 +104,21 @@ namespace dashboard_sc.Components.Widgets
             }
         }
 
-        protected override void OnInitialized()
+        protected override void OnParametersSet()
         {
-            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
-        }
-
-        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
-        {
-            Snap = snap;
 
             Current = Key switch
             {
-                "h2fuel" => Snap?.HydrogenFuelPct ?? 0,
-                "qfuel" => Snap?.QuantumFuelPct ?? 0,
+                "h2fuel" => Data?.HydrogenFuelPct ?? 0,
+                "qfuel" => Data?.QuantumFuelPct ?? 0,
                 _ => (float)0.0
             };
 
             Text = ((Current ?? 0).ToString("0", CultureInfo.InvariantCulture) ?? "0") + "%";
 
             Current = (float?)(Current / 100.0);
-            
-            this.InvokeAsync(this.StateHasChanged);
+
         }
 
-        public void Dispose()
-        {
-            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
-        }
-
-        public async ValueTask DisposeAsync()
-        {
-            if (_moduleReference != null)
-            {
-                var module = await _moduleReference;
-                await module.DisposeAsync();
-            }
-        }
     }
 }

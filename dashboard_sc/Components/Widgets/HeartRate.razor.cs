@@ -3,9 +3,11 @@ using dashboard_sc.Models;
 using dashboard_sc.Services;
 using Google.Protobuf.WellKnownTypes;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using Microsoft.JSInterop;
 using MudBlazor.Extensions;
 using System.Globalization;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace dashboard_sc.Components.Widgets
@@ -20,11 +22,12 @@ namespace dashboard_sc.Components.Widgets
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
 
-        private TelemetrySnapshot? Snap { get; set; } = null!;
 
         [Inject] private IJSRuntime? MyJsRuntime { get; set; }
 
         [Parameter] public required string Id { get; set; }
+
+        [Parameter] public required TelemetrySnapshot? Data { get; set; } = null!;
 
         private Task<IJSObjectReference>? _moduleReference;
         private Task<IJSObjectReference>? ModuleReference
@@ -65,10 +68,10 @@ namespace dashboard_sc.Components.Widgets
                 {
                     var module = await ModuleReference;
 
-                    await module.InvokeVoidAsync("SetValues", 
-                       Id,
-                       Snap?.HeartRate ?? 0,
-                       ((Snap?.HeartRate ?? 0).ToString("0", CultureInfo.InvariantCulture) ?? "0") + " BPM"
+                    await module.InvokeVoidAsync("SetValues",
+                        Id,
+                        Data?.HeartRate ?? 0,
+                        ((Data?.HeartRate ?? 0).ToString("0", CultureInfo.InvariantCulture) ?? "0") + " BPM"
                     );
                 }
             }
@@ -98,30 +101,6 @@ namespace dashboard_sc.Components.Widgets
             }
         }
 
-        protected override void OnInitialized()
-        {
-            TelemetryService.FastSnapshotUpdated += OnTelemetryFastSnapshotUpdated;
-        }
 
-        private void OnTelemetryFastSnapshotUpdated(TelemetrySnapshot? snap)
-        {
-            Snap = snap;
-
-            this.InvokeAsync(this.StateHasChanged);
-        }
-
-        public void Dispose()
-        {
-            TelemetryService.FastSnapshotUpdated -= OnTelemetryFastSnapshotUpdated;
-        }
-
-        public async ValueTask DisposeAsync()
-        {
-            if (_moduleReference != null)
-            {
-                var module = await _moduleReference;
-                await module.DisposeAsync();
-            }
-        }
     }
 }

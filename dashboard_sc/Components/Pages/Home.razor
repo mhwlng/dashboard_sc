@@ -4,154 +4,154 @@
 <MudPaper Class="pa-4 ma-4 flex-grow-1 flex-shrink-1"  Elevation="10">
     
     
-    <MudButton OnClick="ToggleLights">lights @Snap?.LightsEnabled</MudButton>
+    <MudButton OnClick="ToggleLights">lights @Data?.LightsEnabled</MudButton>
     
     
-    <p>@Snap?.HasVehicle</p>
-    <p>@Snap?.VehicleName</p>
-    <p>@Snap?.VehicleClassName</p>
-    <p>@Snap?.VehicleManufacturer</p>
-    <p>@Snap?.VehicleType</p>
-    <p>@Snap?.SpeedMs</p>
-    <p>@Snap?.VerticalSpeedMs</p>
-    <p>@Snap?.AtmosphericDensity</p>
-    <p>@Snap?.HeadingDeg</p>
-    <p>@Snap?.AltitudeM</p>
-    <p>@Snap?.RadarAltitudeM</p>
-    <p>@Snap?.HydrogenFuelPct</p>
-    <p>@Snap?.QuantumFuelPct</p>
-    <p>@Snap?.ShieldLevelPct</p>
-    <p>@Snap?.HullHealthPct</p>
-    <p>@Snap?.CurrentG</p>
-    <p>@Snap?.PeakG</p>
-    <p>@Snap?.BoostOutputPct</p>
-    <p>@Snap?.BoostReservesPct</p>
-    <p>@Snap?.MasterMode</p>
-    <p>@Snap?.LandingGearState</p>
-    <p>@Snap?.VtolState</p>
-    <p>@Snap?.TransformationState</p>
-    <p>@Snap?.LightsEnabled</p>
-    <p>@Snap?.DoorsOpenState</p>
-    <p>@Snap?.DoorsLockState</p>    
+    <p>@Data?.HasVehicle</p>
+    <p>@Data?.VehicleName</p>
+    <p>@Data?.VehicleClassName</p>
+    <p>@Data?.VehicleManufacturer</p>
+    <p>@Data?.VehicleType</p>
+    <p>@Data?.SpeedMs</p>
+    <p>@Data?.VerticalSpeedMs</p>
+    <p>@Data?.AtmosphericDensity</p>
+    <p>@Data?.HeadingDeg</p>
+    <p>@Data?.AltitudeM</p>
+    <p>@Data?.RadarAltitudeM</p>
+    <p>@Data?.HydrogenFuelPct</p>
+    <p>@Data?.QuantumFuelPct</p>
+    <p>@Data?.ShieldLevelPct</p>
+    <p>@Data?.HullHealthPct</p>
+    <p>@Data?.CurrentG</p>
+    <p>@Data?.PeakG</p>
+    <p>@Data?.BoostOutputPct</p>
+    <p>@Data?.BoostReservesPct</p>
+    <p>@Data?.MasterMode</p>
+    <p>@Data?.LandingGearState</p>
+    <p>@Data?.VtolState</p>
+    <p>@Data?.TransformationState</p>
+    <p>@Data?.LightsEnabled</p>
+    <p>@Data?.DoorsOpenState</p>
+    <p>@Data?.DoorsLockState</p>    
 
-    <p>@Snap?.PlayerName</p>
-    <p>@Snap?.TimestampUtc</p>
+    <p>@Data?.PlayerName</p>
+    <p>@Data?.TimestampUtc</p>
 
 
     <br/>
-    <AltitudeTape Id="altitudetape1" />
+    <AltitudeTape Id="altitudetape1" Data="@Data" />
 
     <br/>
     <div style="display:flex">
-        <Dial Id="dial1" Key="health" Max="100" Label="HEALTH" />
-        <Dial Id="dial2" Key="oxygen" Max="100"Label="OXYGEN" Unit="%" />
-        <Dial Id="dial3" Key="hunger" Max="100" Label="HUNGER" />
-        <Dial Id="dial4" Key="thirst" Max="100" Label="THIRST" />
-        <Dial Id="dial5" Key="bodytemp" Max="60" BodyTemp="true" Label="BODY TEMP" Unit="°" />
+        <Dial Id="dial1" Key="health" Max="100" Label="HEALTH" Data="@Data" />
+        <Dial Id="dial2" Key="oxygen" Max="100" Label="OXYGEN" Unit="%" Data="@Data" />
+        <Dial Id="dial3" Key="hunger" Max="100" Label="HUNGER" Data="@Data" />
+        <Dial Id="dial4" Key="thirst" Max="100" Label="THIRST" Data="@Data" />
+        <Dial Id="dial5" Key="bodytemp" Max="60" BodyTemp="true" Label="BODY TEMP" Unit="°" Data="@Data" />
     </div>
 
     <br/>
-    <HeadingIndicator Id="headingindicator1" />
+    <HeadingIndicator Id="headingindicator1" Data="@Data" />
     
     <br />
-    <GForceDial Id="gforcedial1" />
+    <GForceDial Id="gforcedial1" Data="@Data" />
 
     <br />
-    <HeartRate Id="heartrate1" />
+    <HeartRate Id="heartrate1" Data="@Data" />
 
     <br />
-    <PipGrid Id="pipgrid1" Key="h2fuel" Label="H2 FUEL"/>
+    <PipGrid Id="pipgrid1" Key="h2fuel" Label="H2 FUEL" Data="@Data" />
     <br />
-    <PipGrid Id="pipgrid2" Key="qfuel" Label="Q FUEL"/>
+    <PipGrid Id="pipgrid2" Key="qfuel" Label="Q FUEL" Data="@Data" />
     
     
     <br />
     <div class="panel-content">
-        <SegGauge Key="hull" Label="HULL" Scale="level" />
-        <SegGauge Key="shield" Label="SHIELD" Scale="level" />
+        <SegGauge Key="hull" Label="HULL" Scale="level" Data="@Data" />
+        <SegGauge Key="shield" Label="SHIELD" Scale="level" Data="@Data" />
     </div>
     <br />
     <div class="panel-content">
-        <SegGauge Key="output" Label="OUTPUT" Scale="level" />
-        <SegGauge Key="reserves" Label="RESERVES" Scale="level" />
+        <SegGauge Key="output" Label="OUTPUT" Scale="level" Data="@Data" />
+        <SegGauge Key="reserves" Label="RESERVES" Scale="level" Data="@Data" />
     </div>
 
     <br />
     <div class="ann-grid" style="grid-template-columns: repeat(5, 1fr);width:348px;">
-        <AnnunciatorCell Key="pwr" Label="PWR" Data="@Snap" />
-        <AnnunciatorCell Key="wpn" Label="WPN" Data="@Snap" />
-        <AnnunciatorCell Key="thr" Label="THR" Data="@Snap" />
-        <AnnunciatorCell Key="shld" Label="SHLD" Data="@Snap" />
-        <AnnunciatorCell Key="cool" Label="COOL" Data="@Snap" />
-        <AnnunciatorCell Key="qdrv" Label="QDRV" Data="@Snap" />
-        <AnnunciatorCell Key="radr" Label="RADR" Data="@Snap" />
-        <AnnunciatorCell Key="prox" Label="PROX" Data="@Snap" />
-        <AnnunciatorCell Key="hit" Label="HIT" Data="@Snap" />
-        <AnnunciatorCell Key="misl" Label="MISL" Data="@Snap" />
+        <AnnunciatorCell Key="pwr" Label="PWR" Data="@Data" />
+        <AnnunciatorCell Key="wpn" Label="WPN" Data="@Data" />
+        <AnnunciatorCell Key="thr" Label="THR" Data="@Data" />
+        <AnnunciatorCell Key="shld" Label="SHLD" Data="@Data" />
+        <AnnunciatorCell Key="cool" Label="COOL" Data="@Data" />
+        <AnnunciatorCell Key="qdrv" Label="QDRV" Data="@Data" />
+        <AnnunciatorCell Key="radr" Label="RADR" Data="@Data" />
+        <AnnunciatorCell Key="prox" Label="PROX" Data="@Data" />
+        <AnnunciatorCell Key="hit" Label="HIT" Data="@Data" />
+        <AnnunciatorCell Key="misl" Label="MISL" Data="@Data" />
     </div>
 
     <br />
     <div class="ann-grid" style="grid-template-columns: repeat(5, 1fr);width:348px;">
-        <AnnunciatorCell Key="gear" Label="GEAR" Data="@Snap" />
-        <AnnunciatorCell Key="vtol" Label="VTOL" Data="@Snap" />
-        <AnnunciatorCell Key="xform" Label="XFRM" Data="@Snap" />
-        <AnnunciatorCell Key="doors" Label="DOOR" Data="@Snap" />
-        <AnnunciatorCell Key="locks" Label="LOCK" Data="@Snap" />
-        <AnnunciatorCell Key="lamp" Label="LAMP" Data="@Snap" />
-        <AnnunciatorCell Key="lights" Label="LGHT" Data="@Snap" />
+        <AnnunciatorCell Key="gear" Label="GEAR" Data="@Data" />
+        <AnnunciatorCell Key="vtol" Label="VTOL" Data="@Data" />
+        <AnnunciatorCell Key="xform" Label="XFRM" Data="@Data" />
+        <AnnunciatorCell Key="doors" Label="DOOR" Data="@Data" />
+        <AnnunciatorCell Key="locks" Label="LOCK" Data="@Data" />
+        <AnnunciatorCell Key="lamp" Label="LAMP" Data="@Data" />
+        <AnnunciatorCell Key="lights" Label="LGHT" Data="@Data" />
     </div>
 
     <br />
     <div class="status-grid" style="width:348px;">
-        <StatusCell Key="powerplants" Label="Powerplants" Data="@Snap" />
-        <StatusCell Key="engines" Label="Engines" Data="@Snap" />
-        <StatusCell Key="weapons" Label="Weapons" Data="@Snap" />
-        <StatusCell Key="coolers" Label="Coolers" Data="@Snap" />
-        <StatusCell Key="lifesupport" Label="Life Support" Data="@Snap" />
-        <StatusCell Key="gravitygen" Label="Gravity Gen" Data="@Snap" />
-        <StatusCell Key="sensors" Label="Sensors" Data="@Snap" />
-        <StatusCell Key="shieldgen" Label="Shield Gen" Data="@Snap" />
-        <StatusCell Key="shieldemit" Label="Shield Emit" Data="@Snap" />
+        <StatusCell Key="powerplants" Label="Powerplants" Data="@Data" />
+        <StatusCell Key="engines" Label="Engines" Data="@Data" />
+        <StatusCell Key="weapons" Label="Weapons" Data="@Data" />
+        <StatusCell Key="coolers" Label="Coolers" Data="@Data" />
+        <StatusCell Key="lifesupport" Label="Life Support" Data="@Data" />
+        <StatusCell Key="gravitygen" Label="Gravity Gen" Data="@Data" />
+        <StatusCell Key="sensors" Label="Sensors" Data="@Data" />
+        <StatusCell Key="shieldgen" Label="Shield Gen" Data="@Data" />
+        <StatusCell Key="shieldemit" Label="Shield Emit" Data="@Data" />
     </div>
 
     <br />
     <div class="status-grid"  style="width:348px;">
-        <StatusCell Key="coupled" Label="Coupled" Data="@Snap" />
-        <StatusCell Key="esp" Label="ESP" Data="@Snap" />
-        <StatusCell Key="gravcomp" Label="Grav Comp" Data="@Snap" />
-        <StatusCell Key="gsafe" Label="G-Safe" Data="@Snap" />
-        <StatusCell Key="cruise" Label="Cruise" Data="@Snap" />
-        <StatusCell Key="spacebrakeboost" Label="Spacebrake Boost" Data="@Snap" />
-        <StatusCell Key="speedlimiter" Label="Speed Limiter" Data="@Snap" />
-        <StatusCell Key="proxassist" Label="Prox Assist" Data="@Snap" />
-        <StatusCell Key="proxlanding" Label="Prox Landing" Data="@Snap" />
-        <StatusCell Key="stability" Label="Stability" Data="@Snap" />
-        <StatusCell Key="core" Label="Core" Data="@Snap" />
-        <StatusCell Key="hudscm" Label="HUD SCM" Data="@Snap" />
-        <StatusCell Key="hudnav" Label="HUD NAV" Data="@Snap" />
-        <StatusCell Key="hudlabels" Label="HUD Labels" Data="@Snap" />
-        <StatusCell Key="coursepred" Label="Course Pred" Data="@Snap" />
-        <StatusCell Key="windcomp" Label="Wind Comp" Data="@Snap" />
-        <StatusCell Key="gsafeboostoff" Label="G-Safe Boost Off" Data="@Snap" />
-        <StatusCell Key="cmdbehaviour" Label="Cmd Behaviour" Data="@Snap" />
+        <StatusCell Key="coupled" Label="Coupled" Data="@Data" />
+        <StatusCell Key="esp" Label="ESP" Data="@Data" />
+        <StatusCell Key="gravcomp" Label="Grav Comp" Data="@Data" />
+        <StatusCell Key="gsafe" Label="G-Safe" Data="@Data" />
+        <StatusCell Key="cruise" Label="Cruise" Data="@Data" />
+        <StatusCell Key="spacebrakeboost" Label="Spacebrake Boost" Data="@Data" />
+        <StatusCell Key="speedlimiter" Label="Speed Limiter" Data="@Data" />
+        <StatusCell Key="proxassist" Label="Prox Assist" Data="@Data" />
+        <StatusCell Key="proxlanding" Label="Prox Landing" Data="@Data" />
+        <StatusCell Key="stability" Label="Stability" Data="@Data" />
+        <StatusCell Key="core" Label="Core" Data="@Data" />
+        <StatusCell Key="hudscm" Label="HUD SCM" Data="@Data" />
+        <StatusCell Key="hudnav" Label="HUD NAV" Data="@Data" />
+        <StatusCell Key="hudlabels" Label="HUD Labels" Data="@Data" />
+        <StatusCell Key="coursepred" Label="Course Pred" Data="@Data" />
+        <StatusCell Key="windcomp" Label="Wind Comp" Data="@Data" />
+        <StatusCell Key="gsafeboostoff" Label="G-Safe Boost Off" Data="@Data" />
+        <StatusCell Key="cmdbehaviour" Label="Cmd Behaviour" Data="@Data" />
     </div>
     
     <br />
     <div class="status-grid"  style="width:348px;">
-        <StatusCell Key="fallbackconvergencedistance" Label="Convergence Dist." Data="@Snap" />
-        <StatusCell Key="magnifiedui" Label="Magnified UI" Data="@Snap" />
-        <StatusCell Key="precisionlines" Label="Precision Lines" Data="@Snap" />
-        <StatusCell Key="staggeredfire" Label="Staggered Fire" Data="@Snap" />
-        <StatusCell Key="uselagpips" Label="Lag Pips" Data="@Snap" />
-        <StatusCell Key="usesinglepips" Label="Single Pips" Data="@Snap" />
-        <StatusCell Key="usefadingpips" Label="Fading Pips" Data="@Snap" />
-        <StatusCell Key="gimbalslocked" Label="Gimbals Locked" Data="@Snap" />
+        <StatusCell Key="fallbackconvergencedistance" Label="Convergence Dist." Data="@Data" />
+        <StatusCell Key="magnifiedui" Label="Magnified UI" Data="@Data" />
+        <StatusCell Key="precisionlines" Label="Precision Lines" Data="@Data" />
+        <StatusCell Key="staggeredfire" Label="Staggered Fire" Data="@Data" />
+        <StatusCell Key="uselagpips" Label="Lag Pips" Data="@Data" />
+        <StatusCell Key="usesinglepips" Label="Single Pips" Data="@Data" />
+        <StatusCell Key="usefadingpips" Label="Fading Pips" Data="@Data" />
+        <StatusCell Key="gimbalslocked" Label="Gimbals Locked" Data="@Data" />
     </div>
     
     <br />
     <div class="boost-status-row" style="width:348px;">
-        <Chip Key="mode" Label="MODE" Data="@Snap" />
-        <Chip Key="spool" Label="SPOOL" Data="@Snap" />
+        <Chip Key="mode" Label="MODE" Data="@Data" />
+        <Chip Key="spool" Label="SPOOL" Data="@Data" />
     </div>
 
 

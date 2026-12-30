@@ -23,7 +23,7 @@ namespace dashboard_sc.Components.Widgets
 
         [Parameter] public required string Id { get; set; }
 
-        private TelemetrySnapshot? Snap { get; set; } = null!;
+        [Parameter] public required TelemetrySnapshot? Data { get; set; } = null!;
 
         [Parameter] public required float Max { get; set; }
         [Parameter] public bool? BodyTemp { get; set; } = false;
@@ -74,13 +74,13 @@ namespace dashboard_sc.Components.Widgets
                 {
                     var module = await ModuleReference;
 
-                    await module.InvokeVoidAsync("SetValues", 
-                       Id,
-                       Current,
-                       Max,
-                       BodyTemp,
-                       Label,
-                       Text
+                    await module.InvokeVoidAsync("SetValues",
+                        Id,
+                        Current,
+                        Max,
+                        BodyTemp,
+                        Label,
+                        Text
 
                     );
                 }
@@ -111,42 +111,22 @@ namespace dashboard_sc.Components.Widgets
             }
         }
 
-        protected override void OnInitialized()
+        protected override void OnParametersSet()
         {
-            TelemetryService.SnapshotUpdated += OnTelemetrySnapshotUpdated;
-        }
 
-        private void OnTelemetrySnapshotUpdated(TelemetrySnapshot? snap)
-        {
-            Snap = snap;
-            
             Current = Key switch
             {
-                "health" => Snap?.HealthPct ?? 0,
-                "oxygen" => Snap?.OxygenPct ?? 0,
-                "hunger" => Snap?.HungerPct ?? 0,
-                "thirst" => Snap?.ThirstPct ?? 0,
-                "bodytemp" => Snap?.BodyTempC ?? 0,
+                "health" => Data?.HealthPct ?? 0,
+                "oxygen" => Data?.OxygenPct ?? 0,
+                "hunger" => Data?.HungerPct ?? 0,
+                "thirst" => Data?.ThirstPct ?? 0,
+                "bodytemp" => Data?.BodyTempC ?? 0,
                 _ => (float)0.0
             };
-            
+
             Text = ((Current ?? 0).ToString("0.0", CultureInfo.InvariantCulture) ?? "0.0") + Unit;
 
-            this.InvokeAsync(this.StateHasChanged);
-        }
 
-        public void Dispose()
-        {
-            TelemetryService.SnapshotUpdated -= OnTelemetrySnapshotUpdated;
-        }
-        
-        public async ValueTask DisposeAsync()
-        {
-            if (_moduleReference != null)
-            {
-                var module = await _moduleReference;
-                await module.DisposeAsync();
-            }
         }
     }
 }

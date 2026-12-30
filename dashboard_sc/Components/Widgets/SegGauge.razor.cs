@@ -18,7 +18,7 @@ namespace dashboard_sc.Components.Widgets
 
         [Inject] private NavigationManager NavigationManager { get; set; } = null!;
 
-        private TelemetrySnapshot? Snap { get; set; } = null!;
+        [Parameter] public required  TelemetrySnapshot? Data { get; set; } = null!;
 
         [Parameter] public required string Id { get; set; }
 
@@ -60,22 +60,15 @@ namespace dashboard_sc.Components.Widgets
 
         }
 
-
-        protected override void OnInitialized()
+        protected override void OnParametersSet()
         {
-            TelemetryService.SlowSnapshotUpdated += OnTelemetrySlowSnapshotUpdated;
-        }
-
-        private void OnTelemetrySlowSnapshotUpdated(TelemetrySnapshot? snap)
-        {
-            Snap = snap;
 
             Current = Key switch
             {
-                "hull" => Snap?.HullHealthPct ?? 0,
-                "shield" => Snap?.ShieldLevelPct ?? 0,
-                "output" => Snap?.BoostOutputPct ?? 0,
-                "reserves" => Snap?.BoostReservesPct ?? 0,
+                "hull" => Data?.HullHealthPct ?? 0,
+                "shield" => Data?.ShieldLevelPct ?? 0,
+                "output" => Data?.BoostOutputPct ?? 0,
+                "reserves" => Data?.BoostReservesPct ?? 0,
                 _ => (float)0.0
             };
 
@@ -83,12 +76,6 @@ namespace dashboard_sc.Components.Widgets
 
             Current = (float?)(Current / 100.0);
 
-            this.InvokeAsync(this.StateHasChanged);
-        }
-
-        public void Dispose()
-        {
-            TelemetryService.SlowSnapshotUpdated -= OnTelemetrySlowSnapshotUpdated;
         }
 
     }
