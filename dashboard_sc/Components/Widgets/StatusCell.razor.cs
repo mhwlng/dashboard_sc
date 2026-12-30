@@ -80,6 +80,16 @@ namespace dashboard_sc.Components.Widgets
                 "windcomp"  => Snap?.FlightSettings?.IfcsWindComp,
                 "gsafeboostoff"  => new AvailabilitySnapshot() { Active = Snap?.FlightSettings?.GSafeDisabledByBoost ?? false, Enabled = Snap?.FlightSettings?.GSafeDisabledByBoost ?? false },
                 "cmdbehaviour" => Snap?.FlightSettings?.IfcsCommandBehaviour,
+
+                "fallbackconvergencedistance" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.FallbackConvergenceDistance ?? false, Enabled = Snap?.WeaponsSettings?.FallbackConvergenceDistance ?? false },
+                "magnifiedui" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.MagnifiedUi ?? false, Enabled = Snap?.WeaponsSettings?.MagnifiedUi ?? false },
+                "precisionlines" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.PrecisionLines ?? false, Enabled = Snap?.WeaponsSettings?.PrecisionLines ?? false },
+                "staggeredfire" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.StaggeredFire ?? false, Enabled = Snap?.WeaponsSettings?.StaggeredFire ?? false },
+                "uselagpips" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.UseLagPips ?? false, Enabled = Snap?.WeaponsSettings?.UseLagPips ?? false },
+                "usesinglepips" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.UseSinglePips ?? false, Enabled = Snap?.WeaponsSettings?.UseSinglePips ?? false },
+                "usefadingpips" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.UseFadingPips ?? false, Enabled = Snap?.WeaponsSettings?.UseFadingPips ?? false },
+                "gimbalslocked" => new AvailabilitySnapshot() { Active = Snap?.WeaponsSettings?.GimbalsLocked ?? false, Enabled = Snap?.WeaponsSettings?.GimbalsLocked ?? false },
+
                 _ => new AvailabilitySnapshot() { Active = false, Enabled = false }
             };
 
