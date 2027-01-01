@@ -56,12 +56,12 @@ function drawEcg(
     bpmText: string,
 ): void {
     //c.fillStyle = alpha(colors.nominal, 0.02);
-    c.fillStyle = colors.glass;
-    c.fillRect(x, y, w, h);
+    //c.fillStyle = colors.glass;
+    //c.fillRect(x, y, w, h);
 
-    c.strokeStyle = alpha(colors.nominal, 0.10);
-    c.lineWidth = 1;
-    c.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    //c.strokeStyle = alpha(colors.nominal, 0.10);
+    //c.lineWidth = 1;
+    //c.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
 
     c.font = `bold 9px ${fontMono}`;
     c.fillStyle = alpha(colors.warning, 0.7);
@@ -116,11 +116,18 @@ export function createHeartRate(id : string) : void {
     
     const canvas = document.createElement("canvas");
 
-    canvas.width = 348;
-    canvas.height = 50;
-    canvas.style.width = "348" + "px";
+    canvas.style.width = '100%';
+    canvas.width = canvas.offsetWidth;
+
     canvas.style.height = "50" + "px";
-    canvas.className = "block";
+    canvas.height = canvas.offsetHeight;
+
+
+    //canvas.width = 348;
+    //canvas.height = 50;
+    //canvas.style.width = "348" + "px";
+    //canvas.style.height = "50" + "px";
+    //canvas.className = "block";
     canvas.id = id + "canvas";
     container.appendChild(canvas);
 
@@ -151,8 +158,8 @@ export function updateHeartRate(
     ctx.clearRect(0, 0, w, h);
 
     // Background
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
+    //ctx.fillStyle = colors.glass;
+    //ctx.fillRect(0, 0, w, h);
 
     // Border
     //ctx.strokeStyle = alpha(colors.accent, 0.15);

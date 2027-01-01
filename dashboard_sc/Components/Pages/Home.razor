@@ -1,7 +1,7 @@
 ﻿@page "/"
 @using dashboard_sc.Components.Widgets
 
-<MudPaper Class="pa-4 ma-4 flex-grow-1 flex-shrink-1"  Elevation="10">
+<MudPaper Class="pa-4 ma-4 flex-grow-1 flex-shrink-1" Elevation="10">
     
     
     <MudButton OnClick="ToggleLights">lights @Data?.LightsEnabled</MudButton>
@@ -32,128 +32,239 @@
     <p>@Data?.TransformationState</p>
     <p>@Data?.LightsEnabled</p>
     <p>@Data?.DoorsOpenState</p>
-    <p>@Data?.DoorsLockState</p>    
+    <p>@Data?.DoorsLockState</p>
 
     <p>@Data?.PlayerName</p>
     <p>@Data?.TimestampUtc</p>
-
-
-    <br/>
-    <AltitudeTape Id="altitudetape1" Data="@Data" />
-
-    <br/>
-    <div style="display:flex">
-        <Dial Id="dial1" Key="health" Max="100" Label="HEALTH" Data="@Data" />
-        <Dial Id="dial2" Key="oxygen" Max="100" Label="OXYGEN" Unit="%" Data="@Data" />
-        <Dial Id="dial3" Key="hunger" Max="100" Label="HUNGER" Data="@Data" />
-        <Dial Id="dial4" Key="thirst" Max="100" Label="THIRST" Data="@Data" />
-        <Dial Id="dial5" Key="bodytemp" Max="60" BodyTemp="true" Label="BODY TEMP" Unit="°" Data="@Data" />
-    </div>
-
-    <br/>
-    <HeadingIndicator Id="headingindicator1" Data="@Data" />
-    
-    <br />
-    <GForceDial Id="gforcedial1" Data="@Data" />
-
-    <br />
-    <HeartRate Id="heartrate1" Data="@Data" />
-
-    <br />
-    <PipGrid Id="pipgrid1" Key="h2fuel" Label="H2 FUEL" Data="@Data" />
-    <br />
-    <PipGrid Id="pipgrid2" Key="qfuel" Label="Q FUEL" Data="@Data" />
     
     
-    <br />
-    <div class="panel-content">
-        <SegGauge Key="hull" Label="HULL" Scale="level" Data="@Data" />
-        <SegGauge Key="shield" Label="SHIELD" Scale="level" Data="@Data" />
-    </div>
-    <br />
-    <div class="panel-content">
-        <SegGauge Key="output" Label="OUTPUT" Scale="level" Data="@Data" />
-        <SegGauge Key="reserves" Label="RESERVES" Scale="level" Data="@Data" />
-    </div>
+    <MudGrid Spacing="4">
 
-    <br />
-    <div class="ann-grid" style="grid-template-columns: repeat(5, 1fr);width:348px;">
-        <AnnunciatorCell Key="pwr" Label="PWR" Data="@Data" />
-        <AnnunciatorCell Key="wpn" Label="WPN" Data="@Data" />
-        <AnnunciatorCell Key="thr" Label="THR" Data="@Data" />
-        <AnnunciatorCell Key="shld" Label="SHLD" Data="@Data" />
-        <AnnunciatorCell Key="cool" Label="COOL" Data="@Data" />
-        <AnnunciatorCell Key="qdrv" Label="QDRV" Data="@Data" />
-        <AnnunciatorCell Key="radr" Label="RADR" Data="@Data" />
-        <AnnunciatorCell Key="prox" Label="PROX" Data="@Data" />
-        <AnnunciatorCell Key="hit" Label="HIT" Data="@Data" />
-        <AnnunciatorCell Key="misl" Label="MISL" Data="@Data" />
-    </div>
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <AltitudeTape Id="altitudetape1" Data="@Data" />
 
-    <br />
-    <div class="ann-grid" style="grid-template-columns: repeat(5, 1fr);width:348px;">
-        <AnnunciatorCell Key="gear" Label="GEAR" Data="@Data" />
-        <AnnunciatorCell Key="vtol" Label="VTOL" Data="@Data" />
-        <AnnunciatorCell Key="xform" Label="XFRM" Data="@Data" />
-        <AnnunciatorCell Key="doors" Label="DOOR" Data="@Data" />
-        <AnnunciatorCell Key="locks" Label="LOCK" Data="@Data" />
-        <AnnunciatorCell Key="lamp" Label="LAMP" Data="@Data" />
-        <AnnunciatorCell Key="lights" Label="LGHT" Data="@Data" />
-    </div>
+                </MudCardContent>
 
-    <br />
-    <div class="status-grid" style="width:348px;">
-        <StatusCell Key="powerplants" Label="Powerplants" Data="@Data" />
-        <StatusCell Key="engines" Label="Engines" Data="@Data" />
-        <StatusCell Key="weapons" Label="Weapons" Data="@Data" />
-        <StatusCell Key="coolers" Label="Coolers" Data="@Data" />
-        <StatusCell Key="lifesupport" Label="Life Support" Data="@Data" />
-        <StatusCell Key="gravitygen" Label="Gravity Gen" Data="@Data" />
-        <StatusCell Key="sensors" Label="Sensors" Data="@Data" />
-        <StatusCell Key="shieldgen" Label="Shield Gen" Data="@Data" />
-        <StatusCell Key="shieldemit" Label="Shield Emit" Data="@Data" />
-    </div>
+            </MudCard>
+        </MudItem>
 
-    <br />
-    <div class="status-grid"  style="width:348px;">
-        <StatusCell Key="coupled" Label="Coupled" Data="@Data" />
-        <StatusCell Key="esp" Label="ESP" Data="@Data" />
-        <StatusCell Key="gravcomp" Label="Grav Comp" Data="@Data" />
-        <StatusCell Key="gsafe" Label="G-Safe" Data="@Data" />
-        <StatusCell Key="cruise" Label="Cruise" Data="@Data" />
-        <StatusCell Key="spacebrakeboost" Label="Spacebrake Boost" Data="@Data" />
-        <StatusCell Key="speedlimiter" Label="Speed Limiter" Data="@Data" />
-        <StatusCell Key="proxassist" Label="Prox Assist" Data="@Data" />
-        <StatusCell Key="proxlanding" Label="Prox Landing" Data="@Data" />
-        <StatusCell Key="stability" Label="Stability" Data="@Data" />
-        <StatusCell Key="core" Label="Core" Data="@Data" />
-        <StatusCell Key="hudscm" Label="HUD SCM" Data="@Data" />
-        <StatusCell Key="hudnav" Label="HUD NAV" Data="@Data" />
-        <StatusCell Key="hudlabels" Label="HUD Labels" Data="@Data" />
-        <StatusCell Key="coursepred" Label="Course Pred" Data="@Data" />
-        <StatusCell Key="windcomp" Label="Wind Comp" Data="@Data" />
-        <StatusCell Key="gsafeboostoff" Label="G-Safe Boost Off" Data="@Data" />
-        <StatusCell Key="cmdbehaviour" Label="Cmd Behaviour" Data="@Data" />
-    </div>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div style="display:flex">
+                        <Dial Id="dial1" Key="health" Max="100" Label="HEALTH" Data="@Data" />
+                        <Dial Id="dial2" Key="oxygen" Max="100" Label="OXYGEN" Unit="%" Data="@Data" />
+                        <Dial Id="dial3" Key="hunger" Max="100" Label="HUNGER" Data="@Data" />
+                        <Dial Id="dial4" Key="thirst" Max="100" Label="THIRST" Data="@Data" />
+                        <Dial Id="dial5" Key="bodytemp" Max="60" BodyTemp="true" Label="BODY TEMP" Unit="°" Data="@Data" />
+                    </div>
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <HeadingIndicator Id="headingindicator1" Data="@Data" />
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <GForceDial Id="gforcedial1" Data="@Data" />
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <HeartRate Id="heartrate1" Data="@Data" />
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <PipGrid Id="pipgrid1" Key="h2fuel" Label="H2 FUEL" Data="@Data" />
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <PipGrid Id="pipgrid2" Key="qfuel" Label="Q FUEL" Data="@Data" />
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
     
-    <br />
-    <div class="status-grid"  style="width:348px;">
-        <StatusCell Key="fallbackconvergencedistance" Label="Convergence Dist." Data="@Data" />
-        <StatusCell Key="magnifiedui" Label="Magnified UI" Data="@Data" />
-        <StatusCell Key="precisionlines" Label="Precision Lines" Data="@Data" />
-        <StatusCell Key="staggeredfire" Label="Staggered Fire" Data="@Data" />
-        <StatusCell Key="uselagpips" Label="Lag Pips" Data="@Data" />
-        <StatusCell Key="usesinglepips" Label="Single Pips" Data="@Data" />
-        <StatusCell Key="usefadingpips" Label="Fading Pips" Data="@Data" />
-        <StatusCell Key="gimbalslocked" Label="Gimbals Locked" Data="@Data" />
-    </div>
     
-    <br />
-    <div class="boost-status-row" style="width:348px;">
-        <Chip Key="mode" Label="MODE" Data="@Data" />
-        <Chip Key="spool" Label="SPOOL" Data="@Data" />
-    </div>
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div class="panel-content">
+                        <SegGauge Key="hull" Label="HULL" Scale="level" Data="@Data" />
+                        <SegGauge Key="shield" Label="SHIELD" Scale="level" Data="@Data" />
+                    </div>
 
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div class="panel-content">
+                        <SegGauge Key="output" Label="OUTPUT" Scale="level" Data="@Data" />
+                        <SegGauge Key="reserves" Label="RESERVES" Scale="level" Data="@Data" />
+                    </div>
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div class="ann-grid" style="grid-template-columns: repeat(5, 1fr);">
+                        <AnnunciatorCell Key="pwr" Label="PWR" Data="@Data" />
+                        <AnnunciatorCell Key="wpn" Label="WPN" Data="@Data" />
+                        <AnnunciatorCell Key="thr" Label="THR" Data="@Data" />
+                        <AnnunciatorCell Key="shld" Label="SHLD" Data="@Data" />
+                        <AnnunciatorCell Key="cool" Label="COOL" Data="@Data" />
+                        <AnnunciatorCell Key="qdrv" Label="QDRV" Data="@Data" />
+                        <AnnunciatorCell Key="radr" Label="RADR" Data="@Data" />
+                        <AnnunciatorCell Key="prox" Label="PROX" Data="@Data" />
+                        <AnnunciatorCell Key="hit" Label="HIT" Data="@Data" />
+                        <AnnunciatorCell Key="misl" Label="MISL" Data="@Data" />
+                    </div>
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div class="ann-grid" style="grid-template-columns: repeat(5, 1fr);">
+                        <AnnunciatorCell Key="gear" Label="GEAR" Data="@Data" />
+                        <AnnunciatorCell Key="vtol" Label="VTOL" Data="@Data" />
+                        <AnnunciatorCell Key="xform" Label="XFRM" Data="@Data" />
+                        <AnnunciatorCell Key="doors" Label="DOOR" Data="@Data" />
+                        <AnnunciatorCell Key="locks" Label="LOCK" Data="@Data" />
+                        <AnnunciatorCell Key="lamp" Label="LAMP" Data="@Data" />
+                        <AnnunciatorCell Key="lights" Label="LGHT" Data="@Data" />
+                    </div>
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div class="status-grid">
+                        <StatusCell Key="powerplants" Label="Powerplants" Data="@Data" />
+                        <StatusCell Key="engines" Label="Engines" Data="@Data" />
+                        <StatusCell Key="weapons" Label="Weapons" Data="@Data" />
+                        <StatusCell Key="coolers" Label="Coolers" Data="@Data" />
+                        <StatusCell Key="lifesupport" Label="Life Support" Data="@Data" />
+                        <StatusCell Key="gravitygen" Label="Gravity Gen" Data="@Data" />
+                        <StatusCell Key="sensors" Label="Sensors" Data="@Data" />
+                        <StatusCell Key="shieldgen" Label="Shield Gen" Data="@Data" />
+                        <StatusCell Key="shieldemit" Label="Shield Emit" Data="@Data" />
+                    </div>
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div class="status-grid">
+                        <StatusCell Key="coupled" Label="Coupled" Data="@Data" />
+                        <StatusCell Key="esp" Label="ESP" Data="@Data" />
+                        <StatusCell Key="gravcomp" Label="Grav Comp" Data="@Data" />
+                        <StatusCell Key="gsafe" Label="G-Safe" Data="@Data" />
+                        <StatusCell Key="cruise" Label="Cruise" Data="@Data" />
+                        <StatusCell Key="spacebrakeboost" Label="Spacebrake Boost" Data="@Data" />
+                        <StatusCell Key="speedlimiter" Label="Speed Limiter" Data="@Data" />
+                        <StatusCell Key="proxassist" Label="Prox Assist" Data="@Data" />
+                        <StatusCell Key="proxlanding" Label="Prox Landing" Data="@Data" />
+                        <StatusCell Key="stability" Label="Stability" Data="@Data" />
+                        <StatusCell Key="core" Label="Core" Data="@Data" />
+                        <StatusCell Key="hudscm" Label="HUD SCM" Data="@Data" />
+                        <StatusCell Key="hudnav" Label="HUD NAV" Data="@Data" />
+                        <StatusCell Key="hudlabels" Label="HUD Labels" Data="@Data" />
+                        <StatusCell Key="coursepred" Label="Course Pred" Data="@Data" />
+                        <StatusCell Key="windcomp" Label="Wind Comp" Data="@Data" />
+                        <StatusCell Key="gsafeboostoff" Label="G-Safe Boost Off" Data="@Data" />
+                        <StatusCell Key="cmdbehaviour" Label="Cmd Behaviour" Data="@Data" />
+                    </div>
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+    
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div class="status-grid">
+                        <StatusCell Key="fallbackconvergencedistance" Label="Convergence Dist." Data="@Data" />
+                        <StatusCell Key="magnifiedui" Label="Magnified UI" Data="@Data" />
+                        <StatusCell Key="precisionlines" Label="Precision Lines" Data="@Data" />
+                        <StatusCell Key="staggeredfire" Label="Staggered Fire" Data="@Data" />
+                        <StatusCell Key="uselagpips" Label="Lag Pips" Data="@Data" />
+                        <StatusCell Key="usesinglepips" Label="Single Pips" Data="@Data" />
+                        <StatusCell Key="usefadingpips" Label="Fading Pips" Data="@Data" />
+                        <StatusCell Key="gimbalslocked" Label="Gimbals Locked" Data="@Data" />
+                    </div>
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+    
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="d-flex flex-column mud-height-full" Elevation="2">
+                <MudCardContent Class="flex-grow-1">
+                    <div class="boost-status-row">
+                        <Chip Key="mode" Label="MODE" Data="@Data" />
+                        <Chip Key="spool" Label="SPOOL" Data="@Data" />
+                    </div>
+
+                </MudCardContent>
+
+            </MudCard>
+        </MudItem>
+
+    </MudGrid>
 
 </MudPaper>
 

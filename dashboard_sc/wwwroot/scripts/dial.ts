@@ -14,11 +14,16 @@ export function createDial(id : string) : void {
     
     const canvas = document.createElement("canvas");
 
-    canvas.width = 95;
-    canvas.height = 100;
-    canvas.style.width = "95" + "px";
-    canvas.style.height = "100" + "px";
-    canvas.className = "block";
+    canvas.style.width = '100%';
+    canvas.width = canvas.offsetWidth;
+    canvas.style.height = "160" + "px";
+    canvas.height = canvas.offsetHeight;
+
+    //canvas.width = 95;
+    //canvas.height = 100;
+    //canvas.style.width = "95" + "px";
+    //canvas.style.height = "100" + "px";
+    //canvas.className = "block";
     canvas.id = id + "canvas";
     container.appendChild(canvas);
 
@@ -46,8 +51,8 @@ export function updateDial(gauge: Gauge): void {
     ctx.clearRect(0, 0, w, h);
 
     // Background
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
+    //ctx.fillStyle = colors.glass;
+    //ctx.fillRect(0, 0, w, h);
 
     // Border
     //ctx.strokeStyle = alpha(colors.accent, 0.15);

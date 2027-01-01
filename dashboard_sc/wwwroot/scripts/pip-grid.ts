@@ -25,11 +25,13 @@ export function createPipGrid(id: string): void {
 
     const canvas = document.createElement("canvas");
 
-    canvas.width = 348;
-    canvas.height = 80;
-    canvas.style.width = "348" + "px";
+    canvas.style.width = '100%';
+    canvas.width = canvas.offsetWidth;
+
     canvas.style.height = "80" + "px";
-    canvas.className = "block";
+    canvas.height = canvas.offsetHeight;
+
+    //canvas.className = "block";
     canvas.id = id + "canvas";
     container.appendChild(canvas);
 
@@ -46,7 +48,11 @@ export function updatePipGrid(id: string, value: number, label: string, text:str
         return;
     }
 
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+
     const ctx = canvas.getContext("2d")!;
+
 
     const rect = canvas.getBoundingClientRect();
     const w = rect.width;
@@ -57,8 +63,8 @@ export function updatePipGrid(id: string, value: number, label: string, text:str
     ctx.clearRect(0, 0, w, h);
 
     // Background
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
+    //ctx.fillStyle = colors.glass;
+    //ctx.fillRect(0, 0, w, h);
 
     // Border
     //ctx.strokeStyle = alpha(colors.accent, 0.15);
@@ -70,16 +76,9 @@ export function updatePipGrid(id: string, value: number, label: string, text:str
     const isLow = clamped <= 0.2;
     const litPips = Math.round(clamped * TOTAL_PIPS);
 
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = alpha(colors.accent, 0.15);
-    ctx.lineWidth = 1;
-    ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
-
     // Label top-left
     ctx.font = `bold 9px ${fontMono}`;
-    ctx.fillStyle = alpha(colors.textPrimary, 0.55);
+    ctx.fillStyle = alpha(colors.textPrimary, 0.75);
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillText(label, 6, 5);

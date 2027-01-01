@@ -1,18 +1,21 @@
 // SPDX-FileCopyrightText: Cloud Imperium Games
 //
 // SPDX-License-Identifier: LicenseRef-StarCitizen-Developer-Terms
-import { colors } from "./theme.js";
 import { fitCanvasDPR } from "./hidpi.js";
 import { drawMiniDial } from "./mini-dial.js";
 export function createDial(id) {
     const container = document.createElement("div");
     container.className = "instr-block";
     const canvas = document.createElement("canvas");
-    canvas.width = 95;
-    canvas.height = 100;
-    canvas.style.width = "95" + "px";
-    canvas.style.height = "100" + "px";
-    canvas.className = "block";
+    canvas.style.width = '100%';
+    canvas.width = canvas.offsetWidth;
+    canvas.style.height = "160" + "px";
+    canvas.height = canvas.offsetHeight;
+    //canvas.width = 95;
+    //canvas.height = 100;
+    //canvas.style.width = "95" + "px";
+    //canvas.style.height = "100" + "px";
+    //canvas.className = "block";
     canvas.id = id + "canvas";
     container.appendChild(canvas);
     var element = document.getElementById(id);
@@ -32,8 +35,8 @@ export function updateDial(gauge) {
     fitCanvasDPR(canvas, ctx, w, h);
     ctx.clearRect(0, 0, w, h);
     // Background
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
+    //ctx.fillStyle = colors.glass;
+    //ctx.fillRect(0, 0, w, h);
     // Border
     //ctx.strokeStyle = alpha(colors.accent, 0.15);
     //ctx.lineWidth = 1;

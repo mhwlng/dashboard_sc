@@ -7,18 +7,25 @@ import { fitCanvasDPR } from "./hidpi.js";
 
 export function createHeadingIndicator(id: string) : void {
 
-    const w = 348;
-    const h = 56; // taller to fit readout inside canvas
 
     const container = document.createElement("div");
     container.className = "instr-compass";
 
     const canvas = document.createElement("canvas");
-    canvas.width = w;
-    canvas.height = h;
-    canvas.style.width = "100%";
-    canvas.style.height = h + "px";
-    canvas.className = "block";
+
+    canvas.style.width = '100%';
+    canvas.width = canvas.offsetWidth;
+
+    canvas.style.height = "56" + "px";
+    canvas.height = canvas.offsetHeight;
+
+    //const w = 348;
+    //const h = 56; // taller to fit readout inside canvas
+    //canvas.width = w;
+    //canvas.height = h;
+    //canvas.style.width = "100%";
+    //canvas.style.height = h + "px";
+    //canvas.className = "block";
     canvas.id = id + "canvas";
     container.appendChild(canvas);
 
@@ -45,8 +52,8 @@ export function updateHeadingIndicator(id: string, heading: number, text: string
     ctx.clearRect(0, 0, w, h);
 
     // Background
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
+    //ctx.fillStyle = colors.glass;
+    //ctx.fillRect(0, 0, w, h);
 
     // Border
     //ctx.strokeStyle = alpha(colors.accent, 0.15);
@@ -97,10 +104,10 @@ export function updateHeadingIndicator(id: string, heading: number, text: string
         ctx.moveTo(xPos, tickTop);
         ctx.lineTo(xPos, tickBot);
         ctx.strokeStyle = isCardinal
-            ? alpha(colors.accent, 0.50)
+            ? alpha(colors.accent, 0.70)
             : isMajor
-                ? alpha(colors.accent, 0.30)
-                : alpha(colors.accent, 0.15);
+                ? alpha(colors.accent, 0.50)
+                : alpha(colors.accent, 0.35);
         ctx.lineWidth = 1;
         ctx.stroke();
 
@@ -113,7 +120,7 @@ export function updateHeadingIndicator(id: string, heading: number, text: string
             ctx.fillText(cardinals[normDeg], xPos, tickBot + 2);
         } else if (isMajor) {
             ctx.font = `9px ${fontMono}`;
-            ctx.fillStyle = alpha(colors.textPrimary, 0.50);
+            ctx.fillStyle = alpha(colors.textPrimary, 0.70);
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
             ctx.fillText(normDeg.toString(), xPos, tickBot + 2);
@@ -135,7 +142,7 @@ export function updateHeadingIndicator(id: string, heading: number, text: string
 
     // "HDG" label on the left
     ctx.font = `bold 9px ${fontMono}`;
-    ctx.fillStyle = alpha(colors.textPrimary, 0.55);
+    ctx.fillStyle = alpha(colors.textPrimary, 0.75);
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText("HDG", 6, readoutY + readoutH / 2);

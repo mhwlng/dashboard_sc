@@ -12,11 +12,15 @@ export function createGForceDial(id) {
     const container = document.createElement("div");
     container.className = "instr-block";
     const canvas = document.createElement("canvas");
-    canvas.width = 348;
-    canvas.height = 220;
-    canvas.style.width = "348" + "px";
+    canvas.style.width = '100%';
+    canvas.width = canvas.offsetWidth;
     canvas.style.height = "220" + "px";
-    canvas.className = "block";
+    canvas.height = canvas.offsetHeight;
+    //canvas.width = 348;
+    //canvas.height = 220;
+    //canvas.style.width = "348" + "px";
+    //canvas.style.height = "220" + "px";
+    //canvas.className = "block";
     canvas.id = id + "canvas";
     container.appendChild(canvas);
     var element = document.getElementById(id);
@@ -50,15 +54,15 @@ export function updateGForceDial(id, current, peak, currentstr, peakstr) {
     fitCanvasDPR(canvas, ctx, w, h);
     ctx.clearRect(0, 0, w, h);
     // Background
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
+    //ctx.fillStyle = colors.glass;
+    //ctx.fillRect(0, 0, w, h);
     // Border
     //ctx.strokeStyle = alpha(colors.accent, 0.15);
     //ctx.lineWidth = 1;
     //ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
     // Label
     ctx.font = `bold 9px ${fontMono}`;
-    ctx.fillStyle = alpha(colors.textPrimary, 0.55);
+    ctx.fillStyle = alpha(colors.textPrimary, 0.75);
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillText("G-FORCE", 4, 3);

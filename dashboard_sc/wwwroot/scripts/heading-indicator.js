@@ -4,16 +4,20 @@
 import { colors, alpha, fontMono } from "./theme.js";
 import { fitCanvasDPR } from "./hidpi.js";
 export function createHeadingIndicator(id) {
-    const w = 348;
-    const h = 56; // taller to fit readout inside canvas
     const container = document.createElement("div");
     container.className = "instr-compass";
     const canvas = document.createElement("canvas");
-    canvas.width = w;
-    canvas.height = h;
-    canvas.style.width = "100%";
-    canvas.style.height = h + "px";
-    canvas.className = "block";
+    canvas.style.width = '100%';
+    canvas.width = canvas.offsetWidth;
+    canvas.style.height = "56" + "px";
+    canvas.height = canvas.offsetHeight;
+    //const w = 348;
+    //const h = 56; // taller to fit readout inside canvas
+    //canvas.width = w;
+    //canvas.height = h;
+    //canvas.style.width = "100%";
+    //canvas.style.height = h + "px";
+    //canvas.className = "block";
     canvas.id = id + "canvas";
     container.appendChild(canvas);
     var element = document.getElementById(id);
@@ -33,8 +37,8 @@ export function updateHeadingIndicator(id, heading, text) {
     fitCanvasDPR(canvas, ctx, w, h);
     ctx.clearRect(0, 0, w, h);
     // Background
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
+    //ctx.fillStyle = colors.glass;
+    //ctx.fillRect(0, 0, w, h);
     // Border
     //ctx.strokeStyle = alpha(colors.accent, 0.15);
     //ctx.lineWidth = 1;
@@ -74,10 +78,10 @@ export function updateHeadingIndicator(id, heading, text) {
         ctx.moveTo(xPos, tickTop);
         ctx.lineTo(xPos, tickBot);
         ctx.strokeStyle = isCardinal
-            ? alpha(colors.accent, 0.50)
+            ? alpha(colors.accent, 0.70)
             : isMajor
-                ? alpha(colors.accent, 0.30)
-                : alpha(colors.accent, 0.15);
+                ? alpha(colors.accent, 0.50)
+                : alpha(colors.accent, 0.35);
         ctx.lineWidth = 1;
         ctx.stroke();
         // Labels
@@ -90,7 +94,7 @@ export function updateHeadingIndicator(id, heading, text) {
         }
         else if (isMajor) {
             ctx.font = `9px ${fontMono}`;
-            ctx.fillStyle = alpha(colors.textPrimary, 0.50);
+            ctx.fillStyle = alpha(colors.textPrimary, 0.70);
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
             ctx.fillText(normDeg.toString(), xPos, tickBot + 2);
@@ -109,7 +113,7 @@ export function updateHeadingIndicator(id, heading, text) {
     const readoutH = h - readoutY - 2;
     // "HDG" label on the left
     ctx.font = `bold 9px ${fontMono}`;
-    ctx.fillStyle = alpha(colors.textPrimary, 0.55);
+    ctx.fillStyle = alpha(colors.textPrimary, 0.75);
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText("HDG", 6, readoutY + readoutH / 2);

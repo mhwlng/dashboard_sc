@@ -23,7 +23,7 @@ export function createAltitudeTape(id: string): void {
     canvas.height = CANVAS_H;
     canvas.style.width = "100%";
     canvas.style.height = CANVAS_H + "px";
-    canvas.className = "block";
+    //canvas.className = "block";
     canvas.id = id + "canvas";
     container.appendChild(canvas);
 
@@ -51,8 +51,8 @@ export function updateAltitudeTape(id: string, rawAlt: number | null, vsi: numbe
     ctx.clearRect(0, 0, w, h);
 
     // Background
-    ctx.fillStyle = colors.glass;
-    ctx.fillRect(0, 0, w, h);
+    //ctx.fillStyle = colors.glass;
+    //ctx.fillRect(0, 0, w, h);
 
     // Border
     //ctx.strokeStyle = alpha(colors.accent, 0.15);
@@ -64,7 +64,7 @@ export function updateAltitudeTape(id: string, rawAlt: number | null, vsi: numbe
 
     // "ALT" label top-left corner
     ctx.font = `bold 9px ${fontMono}`;
-    ctx.fillStyle = alpha(colors.textPrimary, 0.55);
+    ctx.fillStyle = alpha(colors.textPrimary, 0.75);
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillText("ALT", 4, 3);
@@ -109,7 +109,7 @@ export function updateAltitudeTape(id: string, rawAlt: number | null, vsi: numbe
 
         if (isMajor) {
             ctx.font = `10px ${fontMono}`;
-            ctx.fillStyle = alpha(colors.textPrimary, 0.60);
+            ctx.fillStyle = alpha(colors.textPrimary, 0.80);
             ctx.textAlign = "right";
             ctx.textBaseline = "middle";
             ctx.fillText(a.toFixed(0), tapeRight - 2, yPos);
@@ -181,14 +181,14 @@ export function updateAltitudeTape(id: string, rawAlt: number | null, vsi: numbe
 
         // Label
         ctx.font = `bold 10px ${fontMono}`;
-        ctx.fillStyle = alpha(colors.textPrimary, 0.55);
+        ctx.fillStyle = alpha(colors.textPrimary, 0.75);
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillText(r.label, cx, readoutY + 2);
 
         // Value — larger with two columns of space
         ctx.font = `bold 14px ${fontMono}`;
-        ctx.fillStyle = alpha(colors.textPrimary, 0.75);
+        ctx.fillStyle = alpha(colors.textPrimary, 0.95);
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
         ctx.fillText(r.value, cx, readoutY + readoutH - 2);

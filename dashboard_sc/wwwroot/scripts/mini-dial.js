@@ -34,7 +34,7 @@ export function drawMiniDial(c, x, y, size, gauge) {
     c.textBaseline = "middle";
     c.fillText(gauge.text, cx, cy);
     c.font = `bold 9px ${fontMono}`;
-    c.fillStyle = alpha(colors.textPrimary, 0.55);
+    c.fillStyle = alpha(colors.textPrimary, 0.75);
     c.textAlign = "center";
     c.textBaseline = "top";
     // In the gap at the bottom of the arc, so the label stays inside the dial's row.
